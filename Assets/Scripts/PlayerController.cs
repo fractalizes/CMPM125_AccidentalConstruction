@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour //some reused code from Branson(me
     private GameObject player;
     private Rigidbody body;
     [SerializeField] private float speed = 5.0f;
-    [SerializeField] private float jumpHeight = 5.0f;
+    [SerializeField] private float jumpPower = 5.0f;
 
     //help from example https://docs.unity3d.com/6000.6/Documentation/ScriptReference/CharacterController.Move.html
     [Header("Input Actions")]
@@ -43,7 +43,7 @@ public class PlayerController : MonoBehaviour //some reused code from Branson(me
     {
         if (jumpInput.action.triggered) //configure jump
         {
-            body.AddForce(Vector3.up * jumpHeight, ForceMode.Impulse);
+            body.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
             OnJump?.Invoke(true);
         }
 
@@ -53,5 +53,15 @@ public class PlayerController : MonoBehaviour //some reused code from Branson(me
             body.linearVelocity = transform.TransformDirection(new Vector3(move.x, body.linearVelocity.y, move.z));
             OnMove?.Invoke(true);
         }
+    }
+
+    public void setSpeed(float zoom)
+    {
+        speed = zoom;
+    }
+
+    public void setJumpPower(float jumpHeight)
+    {
+        jumpPower = jumpHeight;
     }
 }
