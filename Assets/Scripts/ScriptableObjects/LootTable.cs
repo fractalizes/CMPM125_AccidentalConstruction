@@ -37,7 +37,7 @@ public class LootTable : ScriptableObject
 
     }
 
-    public GameObject dropItem() //please keep one table empty when using this
+    public virtual GameObject dropItem() //please keep one table empty when using this
     {
         GameObject drop = null;
         float diceRoll = UnityEngine.Random.Range(0.0f, 1.0f);

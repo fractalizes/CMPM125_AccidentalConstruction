@@ -17,8 +17,6 @@ public class Player_Movement : MonoBehaviour
     private const float velocityIncreaseRate = .2f;
     private const float velocityDecreaseRate = .05f;
 
-    private Camera camera;
-
     void Awake()
     {
         player = GameObject.Find("Player");
@@ -27,7 +25,6 @@ public class Player_Movement : MonoBehaviour
     }
     void Start()
     {
-        camera = MovementManager.Instance.CameraController.cam();
         rb = player.GetComponent<Rigidbody>();
         horizontalInput = 0f;
         verticalInput = 0f;
@@ -50,8 +47,6 @@ public class Player_Movement : MonoBehaviour
     {
         horizontalInput = context.ReadValue<Vector2>().x;
         verticalInput = context.ReadValue<Vector2>().y;
-        //move based on camera direction
-        transform.forward = new Vector3(camera.transform.forward.x, 0, camera.transform.forward.z);
         //print("horizontalInput: " + horizontalInput + "          vertial Input: " + verticalInput);
         OnMove?.Invoke();
     }
@@ -100,5 +95,11 @@ public class Player_Movement : MonoBehaviour
     {
         xVelocity = horizontalInput * playerMoveSpeed;
         zVelocity = verticalInput * playerMoveSpeed;
+    }
+    
+    //probably useful for blockfalling script
+    public Vector2 getPosition()
+    {
+        return new Vector2(player.transform.position.x, player.transform.position.y);
     }
 }

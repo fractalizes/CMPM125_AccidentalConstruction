@@ -544,12 +544,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 907916067}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fdf428a5d58be94aa4a743991f09cc6, type: 3}
+  m_Script: {fileID: 11500000, guid: 41d7a6f2b88e88d45987e8907834c5ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  camera: {fileID: 0}
-  distance: 5
-  mouseSensitivity: 1
+  player: {fileID: 0}
+  distance: 15
+  height: 15
+  smoothSpeed: 15
 --- !u!1 &1599666726
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class EventManager : MonoBehaviour
 {
+    //public GameEvents GameEvents; //cannot declare variable of static type :<
     private static EventManager _instance;
 
     private bool testTrigger; //will remove, tesitng purposes only
