@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: LootTable
   m_EditorClassIdentifier: Assembly-CSharp::LootTable
   table: []
-  rareTable:
-  - rid: -2
-  - rid: -2
-  - rid: -2
-  - rid: -2
-  - rid: -2
   common:
-    array: []
+    array:
+    - obj: {fileID: 1151427459155780977, guid: 96aa978443780d745bbf6b411944ea40, type: 3}
+      rarity: 0
   uncommon:
     array: []
   rare:
@@ -29,8 +25,3 @@ MonoBehaviour:
     array: []
   legendary:
     array: []
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
