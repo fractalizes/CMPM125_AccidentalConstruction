@@ -1,0 +1,87 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+
+public class Item
+{
+    [SerializeField] protected GameObject obj;
+    public ItemData data;
+
+    public enum Rarity
+    {
+        COMMON,
+        UNCOMMON,
+        RARE,
+        EPIC,
+        LEGENDARY
+    }
+
+    public Item()
+    {
+        data = new ItemData();
+        data.common = 0.6f;
+        data.uncommon = 0.25f;
+        data.rare = 0.1f;
+        data.epic = 0.04f;
+        data.legendary = 0.01f;
+    }
+
+    public GameObject getItem()
+    {
+        return obj;
+    }
+
+    public class ItemData
+    {
+        public float common { get; set; }
+        public float uncommon { get; set; }
+        public float rare { get; set; }
+        public float epic { get; set; }
+        public float legendary { get; set; }
+    }
+}
+
+[Serializable]
+public class WeightedItem : Item
+{
+    [SerializeField] private float weight;
+
+    public WeightedItem(GameObject item, float rarity)
+    {
+        obj = item;
+        weight = rarity;
+    }
+
+    public float getWeight()
+    {
+        return weight;
+    }
+}
+
+[Serializable]
+public class RareItem : Item
+{
+    [SerializeField] private Rarity rarity;
+
+    public RareItem(GameObject item, Rarity tier) : base()
+    {
+        obj = item;
+        rarity = tier;
+    }
+
+    public Rarity getRarity()
+    {
+        return rarity;
+    }
+}
+
+[Serializable]
+public class SerializableTable
+{
+    [SerializeField] public RareItem[] array;
+    public SerializableTable()
+    {
+        array = new RareItem[0];
+    }
+}
