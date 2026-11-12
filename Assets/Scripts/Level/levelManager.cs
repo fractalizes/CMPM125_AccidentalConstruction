@@ -10,10 +10,12 @@ public class LevelManager : MonoBehaviour
     private GameObject currentDisplay;
     private void Start()
     {
-        StartRound();}
+        StartRound();
+    }
 
     public void StartRound()
     {
+        GameStateManager.Instance.state = GameStateManager.GameState.Play;
         if (possibleStructures == null)
         {
             Debug.LogError("missing struct", this);
