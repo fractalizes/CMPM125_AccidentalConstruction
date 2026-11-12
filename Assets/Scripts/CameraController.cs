@@ -7,18 +7,18 @@ public class CameraController : MonoBehaviour
 {
     public event Action<bool> OnCameraControl;
 
-    [SerializeField] Camera camera;
+    [SerializeField] private Camera camera;
     [SerializeField] private float distance = 5.0f;
     [SerializeField] private float mouseSensitivity = 1.0f;
     private Vector3 camMovement;
-    private bool isLocked;
+    private bool isLocked = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
     {
         MovementManager.Instance.CameraController = this;
         camera = this.GetComponent<Camera>();
-        changeCamState(true);
+        changeCamState();
     }
 
     // Update is called once per frame
@@ -33,6 +33,19 @@ public class CameraController : MonoBehaviour
         this.transform.position = MovementManager.Instance.player.transform.position - this.transform.forward * distance;
     }
 
+    public void changeCamState()
+    {
+        if(!isLocked)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            isLocked = true;
+        } else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            isLocked = false;
+        }
+        OnCameraControl?.Invoke(isLocked);
+    }
     public void changeCamState(bool isOn)
     {
         if (isOn)
@@ -46,5 +59,10 @@ public class CameraController : MonoBehaviour
             isLocked = isOn;
         }
         OnCameraControl?.Invoke(isLocked);
+    }
+
+    public Camera cam()
+    {
+        return camera;
     }
 }

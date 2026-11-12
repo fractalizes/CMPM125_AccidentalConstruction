@@ -23,5 +23,14 @@ public class MovementManager
     {
         
     }
+
+    public Vector2 getPosition()
+    {
+        if(!player)
+        {
+            throw new NullReferenceException("player gameObject not assigned (assigned from PlayerController). Please attach PlayerController script to a GameObject.");
+        }
+        return new Vector2(player.transform.position.x, player.transform.position.y);
+    }
 }
 
