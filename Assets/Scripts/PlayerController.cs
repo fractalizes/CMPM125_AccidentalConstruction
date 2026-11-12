@@ -1,84 +1,98 @@
-using System;
+﻿// PlayerController.cs
+// Specifically for the player game object and it's movement
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour //some reused code from Branson(me)
+public class PlayerController : MonoBehaviour
 {
-    public event Action<bool> OnMove;
-    public event Action<bool> OnJump;
+    public float moveSpeed = 10f;
+    public float gravity = -67f; 
+    public float jumpHeight = 5f;
 
-    private GameObject player;
-    private Rigidbody body;
+    [Header("Health settings")]
+    public int maxHealth = 3;
+    public float invulnerabilityDuration = 1f;
+    public float fallDeathY = -10f;
+    private int currentHealth;
+    private float nextDamageTime;
+    private bool isDead = false;
+    public UIManager uiManager;
 
-    private Camera camera;
-    [SerializeField] private float speed = 5.0f;
-    [SerializeField] private float jumpPower = 5.0f;
+    private CharacterController controller;
+    private float verticalVelocity;
 
-    //help from example https://docs.unity3d.com/6000.6/Documentation/ScriptReference/CharacterController.Move.html
-    [Header("Input Actions")]
-    [SerializeField] private InputActionReference moveInput;
-    [SerializeField] private InputActionReference jumpInput;
-    [SerializeField] private InputActionReference menuInput;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-    void Awake()
-    {
-        //set gamemanager player model
-        MovementManager.Instance.player = this.gameObject;
-        //MovementManager.Instance.PlayerController = this;
-    }
     void Start()
     {
-        player = MovementManager.Instance.player;
-        body = player.GetComponent<Rigidbody>();
-        camera = MovementManager.Instance.CameraController.cam();
+        controller = GetComponent<CharacterController>();
+        currentHealth = maxHealth;
+        uiManager.UpdateHealthDisplay(currentHealth); // no need to display max health
     }
 
-    // Update is called once per frame
     void Update()
     {
-        Vector2 input = moveInput.action.ReadValue<Vector2>();
-        //movement direction based on where camera is facing
-        Vector3 camDir = new Vector3(camera.transform.forward.x, 0, camera.transform.forward.z).normalized;
-        if (input == Vector2.zero) camDir = Vector3.zero;
-        Vector3 move = new Vector3(input.x, 0, input.y).normalized * speed;
-        movement(camDir, move);
-
-        //if(menuInput.action.triggered)
-        //{
-        //    MovementManager.Instance.CameraController.changeCamState();
-        //}
-    }
-
-    private void movement(Vector3 camDir, Vector3 move)
-    {
-        if (jumpInput.action.triggered) //configure jump
+        // Death check
+        if (transform.position.y < fallDeathY)
         {
-            body.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
-            OnJump?.Invoke(true);
+            Die();
+            return;
+        }
+        if (isDead) return;
+        
+        if (Keyboard.current == null) return;
+
+        // Movement
+        float x = 0f;
+        float z = 0f;
+
+        if (Keyboard.current.aKey.isPressed) x = -2f;
+        if (Keyboard.current.dKey.isPressed) x = 2f;
+        if (Keyboard.current.wKey.isPressed) z = 2f;
+        if (Keyboard.current.sKey.isPressed) z = -2f;
+
+        Vector3 movement = new Vector3(x, 0f, z).normalized * moveSpeed;
+
+        if (controller.isGrounded)
+        {
+            if (verticalVelocity < 0f) verticalVelocity = -2f;
+
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                SFXManager.Instance.Play(SFXManager.Instance.playerJump);
+            }
         }
 
-        if (moveInput.action.IsPressed()) //movement controls
-        {
-            transform.forward = camDir;
-            body.linearVelocity = transform.TransformDirection(new Vector3(move.x, body.linearVelocity.y, move.z));
-            OnMove?.Invoke(true);
-        }
+        verticalVelocity += gravity * Time.deltaTime;
+        movement.y = verticalVelocity;
+
+        controller.Move(movement * Time.deltaTime);
     }
 
-    public void setSpeed(float zoom)
+    public void TakeDamage()
     {
-        speed = zoom;
+        if (isDead) return;
+        if (Time.time < nextDamageTime) return; // Prevent repeated damage. Brief invulnerability
+        currentHealth--;
+        SFXManager.Instance.Play(SFXManager.Instance.playerHit);
+        uiManager.UpdateHealthDisplay(currentHealth);
+        nextDamageTime = Time.time + invulnerabilityDuration;
+        Debug.Log("Damaged. Current HP: " + currentHealth + "/" + maxHealth);
+        if (currentHealth <= 0) Die();
     }
 
-    public void setJumpPower(float jumpHeight)
+    public void Die()
     {
-        jumpPower = jumpHeight;
+        if (isDead) return;
+        isDead = true;
+        Debug.Log("DIED");
+        SFXManager.Instance.Play(SFXManager.Instance.playerDeath);
+        controller.enabled = false;
+        uiManager.ShowGameOver(false); // won = false
     }
 
-    public Vector2 getPosition()
+    // called by jump pad
+    public void Bounce()
     {
-        return new Vector2(player.transform.position.x, player.transform.position.y);
+        verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity) * 2f;
     }
 }
