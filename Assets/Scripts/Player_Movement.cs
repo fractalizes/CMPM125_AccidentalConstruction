@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player_Movement : MonoBehaviour
 {
+    public event Action OnMove;
     private float horizontalInput;
     private float verticalInput;
     private float xVelocity;
@@ -14,9 +16,18 @@ public class Player_Movement : MonoBehaviour
     private const float moveSpeedCap = 8;
     private const float velocityIncreaseRate = .2f;
     private const float velocityDecreaseRate = .05f;
+
+    private Camera camera;
+
     void Awake()
     {
         player = GameObject.Find("Player");
+        MovementManager.Instance.player = player;
+        MovementManager.Instance.PlayerController = this;
+    }
+    void Start()
+    {
+        camera = MovementManager.Instance.CameraController.cam();
         rb = player.GetComponent<Rigidbody>();
         horizontalInput = 0f;
         verticalInput = 0f;
@@ -29,7 +40,7 @@ public class Player_Movement : MonoBehaviour
         SlipperyMovement();
         //BaseMovement();
 
-        print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
+        //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
         rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
     }
 
@@ -39,8 +50,10 @@ public class Player_Movement : MonoBehaviour
     {
         horizontalInput = context.ReadValue<Vector2>().x;
         verticalInput = context.ReadValue<Vector2>().y;
-        
+        //move based on camera direction
+        transform.forward = new Vector3(camera.transform.forward.x, 0, camera.transform.forward.z);
         //print("horizontalInput: " + horizontalInput + "          vertial Input: " + verticalInput);
+        OnMove?.Invoke();
     }
 
     private void SlipperyMovement()
