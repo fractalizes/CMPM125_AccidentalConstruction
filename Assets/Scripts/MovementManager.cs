@@ -7,7 +7,7 @@ public class MovementManager
 {
     public GameObject player;
 
-    public PlayerController PlayerController;
+    public Player_Movement PlayerController; //grr Elijah i have to change the name now >:C
     public CameraController CameraController;
     private static MovementManager theInstance;
 

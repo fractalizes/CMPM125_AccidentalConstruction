@@ -21,11 +21,15 @@ public class PlayerController : MonoBehaviour //some reused code from Branson(me
     [SerializeField] private InputActionReference menuInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    void Awake()
     {
         //set gamemanager player model
         MovementManager.Instance.player = this.gameObject;
-        MovementManager.Instance.PlayerController = this;
+        //MovementManager.Instance.PlayerController = this;
+    }
+    void Start()
+    {
         player = MovementManager.Instance.player;
         body = player.GetComponent<Rigidbody>();
         camera = MovementManager.Instance.CameraController.cam();
@@ -38,7 +42,7 @@ public class PlayerController : MonoBehaviour //some reused code from Branson(me
         //movement direction based on where camera is facing
         Vector3 camDir = new Vector3(camera.transform.forward.x, 0, camera.transform.forward.z).normalized;
         if (input == Vector2.zero) camDir = Vector3.zero;
-        Vector3 move = Quaternion.AngleAxis(camera.transform.rotation.y,Vector3.up) * (new Vector3(input.x, 0, input.y).normalized * speed);
+        Vector3 move = new Vector3(input.x, 0, input.y).normalized * speed;
         movement(camDir, move);
 
         //if(menuInput.action.triggered)

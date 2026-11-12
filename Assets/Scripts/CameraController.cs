@@ -14,10 +14,13 @@ public class CameraController : MonoBehaviour
     private bool isLocked = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    void Start()
+    void Awake()
     {
         MovementManager.Instance.CameraController = this;
         camera = this.GetComponent<Camera>();
+    }
+    void Start()
+    {
         changeCamState();
     }
 
