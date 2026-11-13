@@ -12,32 +12,57 @@
 */
 
 using UnityEngine;
-//using UnityEngine.InputSystem;
 
 public class BlockSpawn : MonoBehaviour
 {
-    [Header("References")]
-    public Transform player;
-    public GameObject blockPrefab;
-    [Header("Settings")]
-    public float spawnInterval = 2f;
-    public float fallSpeed = 3f;
-    public int blockPoolCount = 10; 
-    private bool isSpawning = false;
+    [Header("[== SYSTEM REFERENCES ==]")]
+    [SerializeField] private TimerSystem timerSystem;
+
+    [Header("[== OBJ REFERENCES ==]]")]
+    [SerializeField] private Transform player;
+    [SerializeField] private GameObject blockPrefab;
+
+    [Header("[== SPAWN SETTINGS ==]")]
+    [SerializeField] private float spawnInterval = 2f;
+    [SerializeField] private float fallSpeed = 5f;
+    [SerializeField] private int blockPoolCount = 50; 
+
+    [Header("[== DEBUG SETTINGS ==]")]
+    [SerializeField] private bool isSpawning = false;
+
     private float spawnTimer = 0f;
 
-    void Update()
+    private void Start()
     {
+        if (timerSystem == null) return;
+        timerSystem.TimerFinishedEvent.AddListener(StopSpawning);
+    }
+
+    private void OnDestroy()
+    {
+        if (timerSystem != null) return;
+        timerSystem.TimerFinishedEvent.RemoveListener(StopSpawning);
+    }
+
+    private void Update()
+    {
+        CreateFallingBlocks();
+    }
+
+    private void CreateFallingBlocks()
+    {
+        /*
+        // NOTE: CANNOT USE GETKEYDOWN WITH NEW UNITY INPUT SYSTEM
         if (Input.GetKeyDown(KeyCode.E)) // Temporary. Toggle spawning on and off
         {
             isSpawning = !isSpawning;
             Debug.Log("Spawning clock = " + isSpawning);
             spawnTimer = spawnInterval;
         }
-
+        */
         if (!isSpawning) return;
-        spawnTimer += Time.deltaTime;
 
+        spawnTimer += Time.deltaTime;
         if (spawnTimer >= spawnInterval)
         {
             spawnTimer = 0f;
@@ -74,9 +99,12 @@ public class BlockSpawn : MonoBehaviour
     {
         // Clone prefab at spawn corods (Used Google AI to debug here)
         GameObject newBlock = Instantiate(blockPrefab, spawnCoords, Quaternion.identity);
-        if (newBlock.TryGetComponent<BlockFall>(out BlockFall faller))
-        {
-            faller.fallSpeed = fallSpeed;
-        }
+        BlockFall blockFallSpeed = newBlock.AddComponent<BlockFall>();
+        blockFallSpeed.fallSpeed = fallSpeed;
+    }
+
+    private void StopSpawning()
+    {
+        isSpawning = false;
     }
 }
