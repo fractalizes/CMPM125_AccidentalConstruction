@@ -58,12 +58,15 @@ public class TimerSystem : MonoBehaviour
         timeToDisplay = Mathf.Max(0, timeToDisplay);
         int minutes = Mathf.FloorToInt(timeToDisplay / 60);
         int seconds = Mathf.FloorToInt(timeToDisplay % 60);
-        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        timerText.text = string.Format("Time to Recreate Structure: {0:00}:{1:00}", minutes, seconds);
     }
 
     private void startTimer()
         => start = true;
 
     private void timerFinished()
-        => timerText.text = "TIME IS UP!";
+    {
+        timerText.text = "TIME IS UP!";
+        timerText.color = Color.red;
+    }
 }

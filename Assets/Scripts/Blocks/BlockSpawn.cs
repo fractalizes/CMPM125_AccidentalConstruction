@@ -19,7 +19,6 @@ public class BlockSpawn : MonoBehaviour
     [SerializeField] private TimerSystem timerSystem;
 
     [Header("[== OBJ REFERENCES ==]]")]
-    [SerializeField] private Transform player;
     [SerializeField] private GameObject blockPrefab;
 
     [Header("[== SPAWN SETTINGS ==]")]
@@ -30,10 +29,12 @@ public class BlockSpawn : MonoBehaviour
     [Header("[== DEBUG SETTINGS ==]")]
     [SerializeField] private bool isSpawning = false;
 
+    private GameObject player;
     private float spawnTimer = 0f;
 
     private void Start()
     {
+        player = GameObject.FindWithTag("Player");
         if (timerSystem == null) return;
         timerSystem.TimerFinishedEvent.AddListener(StopSpawning);
     }
@@ -74,7 +75,8 @@ public class BlockSpawn : MonoBehaviour
     {
         if (blockPoolCount > 0)
         {
-            Vector3 spawnCoords = CalculateCoordinate(player.position.x, player.position.y, player.position.z);
+            Transform playerPos = player.GetComponent<Transform>();
+            Vector3 spawnCoords = CalculateCoordinate(playerPos.position.x, playerPos.position.y, playerPos.position.z);
             SpawnBlock(spawnCoords);
             blockPoolCount--;
         }
