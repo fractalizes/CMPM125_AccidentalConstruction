@@ -290,7 +290,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockSpawn
   timerSystem: {fileID: 1099831370}
-  player: {fileID: 1877911680}
   blockPrefab: {fileID: 7720142174441302186, guid: 95cb9745d0f90ed4cb2976ad2147b05d, type: 3}
   spawnInterval: 2
   fallSpeed: 5
@@ -1596,7 +1595,7 @@ GameObject:
   - component: {fileID: 1877911686}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
