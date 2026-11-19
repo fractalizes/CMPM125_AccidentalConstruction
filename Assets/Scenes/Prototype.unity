@@ -119,6 +119,66 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &214845359
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2811196330865682363, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8735617044654410178, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      propertyPath: m_Name
+      value: Environment
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4188918961457204993, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: 6a4176aa4de83af43a46269dda30cad9, type: 3}
 --- !u!1 &289689366
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,7 +223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c1a051b236723f489d2d281180bc14d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockSpawn
-  blockPrefab: {fileID: 7720142174441302186, guid: 95cb9745d0f90ed4cb2976ad2147b05d, type: 3}
+  blockPrefab: {fileID: 8565723662991336138, guid: a1d4a0199fc91504e91e59fc554cd928, type: 3}
   spawnInterval: 2
   fallSpeed: 5
   blockPoolCount: 50
@@ -192,7 +252,7 @@ Transform:
   m_GameObject: {fileID: 301072718}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.16, z: 5.45}
+  m_LocalPosition: {x: 5, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -352,6 +412,11 @@ MonoBehaviour:
   distance: 15
   height: 15
   smoothSpeed: 15
+  mouseRotateSpeed: 0.2
+  keyRotateSpeed: 90
+  zoomStep: 0.1
+  minZoom: 0.5
+  maxZoom: 1.5
 --- !u!1 &383363808
 GameObject:
   m_ObjectHideFlags: 0
@@ -459,7 +524,7 @@ Transform:
   m_GameObject: {fileID: 383363808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.8637, y: 1.46, z: 3.3663}
+  m_LocalPosition: {x: 5, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -674,7 +739,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 8958d2de87e05fd40a4cac9c0e0ec716, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1100,7 +1165,7 @@ Transform:
   m_GameObject: {fileID: 1877911679}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.71429, y: 1.63, z: 0.71429}
+  m_LocalPosition: {x: -3, y: 1.63, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1193,7 +1258,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: a7e3689ccb99a9e4780c68be58da3a55, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1361,3 +1426,4 @@ SceneRoots:
   - {fileID: 383363812}
   - {fileID: 301072719}
   - {fileID: 289689368}
+  - {fileID: 214845359}
