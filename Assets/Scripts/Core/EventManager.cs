@@ -1,12 +1,12 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
+//redundant with GameEvents.cs; possibly delete
 public class EventManager : MonoBehaviour
 {
     //public GameEvents GameEvents; //cannot declare variable of static type :<
     private static EventManager _instance;
 
-    private bool testTrigger; //will remove, tesitng purposes only
     public static EventManager Instance { get { return _instance; } }
 
     private void Awake()
@@ -42,19 +42,8 @@ public class EventManager : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if(other.gameObject == MovementManager.Instance.player)
-        {
-            testTrigger = !testTrigger;
-        }
-    }
-
     public void doEvent()
     {
-        if (testTrigger)
-        {
-            print($"I am at {MovementManager.Instance.player.transform.position}!");
-        }
+
     }
 }
