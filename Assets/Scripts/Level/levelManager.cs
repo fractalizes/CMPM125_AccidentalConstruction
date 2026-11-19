@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -6,11 +8,29 @@ public class LevelManager : MonoBehaviour
     [Header("Structures")]
     [SerializeField] private structurePattern[] possibleStructures;
     [SerializeField] private Transform displayPoint;
+    [SerializeField] private float intermissionTime = 10f;
     public structurePattern CurrentStructure {get; private set;}
     private GameObject currentDisplay;
+
+    void Awake()
+    {
+        GameEvents.StructureChosen += ShowStructure;
+        GameEvents.onRoundStart += StartRound;
+        GameEvents.onRoundEnd += EndRound;
+        GameEvents.onRoundIntermission += RestartRound;
+    }
+
+    void OnDestroy()
+    {
+        GameEvents.StructureChosen -= ShowStructure;
+        GameEvents.onRoundStart -= StartRound;
+        GameEvents.onRoundEnd -= EndRound;
+        GameEvents.onRoundIntermission -= RestartRound;
+    }
     private void Start()
     {
-        StartRound();
+        GameStateManager.Instance.intermissionTime = intermissionTime;
+        GameEvents.StartRound();
     }
 
     public void StartRound()
@@ -23,11 +43,25 @@ public class LevelManager : MonoBehaviour
 
         // ava: pick rand. struct from array
         int numberOfStructures = possibleStructures.Length;
-        int randomIndex = Random.Range(0, numberOfStructures);
-        CurrentStructure = possibleStructures[randomIndex];
+        int randomIndex = UnityEngine.Random.Range(0, numberOfStructures);
+        CurrentStructure ??= possibleStructures[randomIndex];
 
-        ShowStructure(CurrentStructure);
         GameEvents.RaiseStructureChosen(CurrentStructure);
+    }
+
+    public void EndRound()
+    {
+        GameStateManager.Instance.state = GameStateManager.GameState.RoundOver;
+    }
+
+    private void RestartRound(float seconds)
+    {
+        StartCoroutine(IRestartRound(seconds));
+    }
+    private IEnumerator IRestartRound(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        GameEvents.StartRound();
     }
 
     private void ShowStructure(structurePattern structure)

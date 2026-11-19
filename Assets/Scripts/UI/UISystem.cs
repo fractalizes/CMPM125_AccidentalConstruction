@@ -11,7 +11,7 @@ public class UISystem : MonoBehaviour
 
     private void Start()
     {
-        timerSystem.StartTimerEvent.Invoke();
+        //timerSystem.StartTimerEvent.Invoke();
     }
 
     private void Update()

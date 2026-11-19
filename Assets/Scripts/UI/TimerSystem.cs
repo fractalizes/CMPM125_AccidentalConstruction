@@ -1,6 +1,6 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class TimerSystem : MonoBehaviour
 {
@@ -9,19 +9,27 @@ public class TimerSystem : MonoBehaviour
 
     private TMP_Text timerText;
     private float timer;
-    private bool start = false;
+    //private bool start = false;
 
-    private UnityEvent startTimerEvent;
-    private UnityEvent timerFinishedEvent;
-    public UnityEvent TimerFinishedEvent => timerFinishedEvent;
-    public UnityEvent StartTimerEvent => startTimerEvent;
+    //private UnityEvent startTimerEvent;
+    //private UnityEvent timerFinishedEvent;
+    //public UnityEvent TimerFinishedEvent => timerFinishedEvent;
+    //public UnityEvent StartTimerEvent => startTimerEvent;
 
     private void Awake()
     {
-        if (timerFinishedEvent == null) timerFinishedEvent = new UnityEvent();
-        if (startTimerEvent == null) startTimerEvent = new UnityEvent();
-        timerFinishedEvent.AddListener(timerFinished);
-        startTimerEvent.AddListener(startTimer);
+        //if (timerFinishedEvent == null) timerFinishedEvent = new UnityEvent();
+        //if (startTimerEvent == null) startTimerEvent = new UnityEvent();
+        //timerFinishedEvent.AddListener(timerFinished);
+        //startTimerEvent.AddListener(startTimer);
+        GameEvents.onRoundStart += startTimer;
+        GameEvents.onRoundEnd += timerFinished;
+    }
+
+    private void OnDestroy()
+    {
+        GameEvents.onRoundEnd -= timerFinished;
+        GameEvents.onRoundStart -= startTimer;
     }
 
     private void Start()
@@ -38,7 +46,7 @@ public class TimerSystem : MonoBehaviour
 
     private void UpdateTimer()
     {
-        if (!start) return;
+        if (GameStateManager.Instance.state != GameStateManager.GameState.Play && GameStateManager.Instance.state != GameStateManager.GameState.RoundOver) return;
 
         if (timer > 0)
         {
@@ -48,8 +56,8 @@ public class TimerSystem : MonoBehaviour
         else
         {
             timer = 0;
-            start = false;
-            timerFinishedEvent.Invoke();
+            if (GameStateManager.Instance.state == GameStateManager.GameState.Play)
+                GameEvents.EndRound();
         }
     }
 
@@ -58,15 +66,27 @@ public class TimerSystem : MonoBehaviour
         timeToDisplay = Mathf.Max(0, timeToDisplay);
         int minutes = Mathf.FloorToInt(timeToDisplay / 60);
         int seconds = Mathf.FloorToInt(timeToDisplay % 60);
-        timerText.text = string.Format("Time to Recreate Structure: {0:00}:{1:00}", minutes, seconds);
+        string displayText = GameStateManager.Instance.state == GameStateManager.GameState.Play ? 
+            string.Format("Time to Recreate Structure: {0:00}:{1:00}", minutes, seconds) : string.Format("Intermission: {0:00}:{1:00}", minutes, seconds);
+        timerText.text = displayText;
     }
 
     private void startTimer()
-        => start = true;
+        => timer = startTime;
 
     private void timerFinished()
     {
+        StartCoroutine(finishText());
+    }
+
+    IEnumerator finishText()
+    {
         timerText.text = "TIME IS UP!";
         timerText.color = Color.red;
+        yield return new WaitForSeconds(3);
+        GameEvents.RoundIntermission(GameStateManager.Instance.intermissionTime);
+        timerText.text = " ";
+        timerText.color = Color.white;
+        timer = GameStateManager.Instance.intermissionTime;
     }
 }

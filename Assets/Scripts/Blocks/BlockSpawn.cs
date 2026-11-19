@@ -16,7 +16,7 @@ using UnityEngine;
 public class BlockSpawn : MonoBehaviour
 {
     [Header("[== SYSTEM REFERENCES ==]")]
-    [SerializeField] private TimerSystem timerSystem;
+    //[SerializeField] private TimerSystem timerSystem;
 
     [Header("[== OBJ REFERENCES ==]]")]
     [SerializeField] private GameObject blockPrefab;
@@ -27,22 +27,22 @@ public class BlockSpawn : MonoBehaviour
     [SerializeField] private int blockPoolCount = 50; 
 
     [Header("[== DEBUG SETTINGS ==]")]
-    [SerializeField] private bool isSpawning = false;
+    //[SerializeField] private bool isSpawning = false;
 
     private GameObject player;
     private float spawnTimer = 0f;
 
     private void Start()
     {
-        player = GameObject.FindWithTag("Player");
-        if (timerSystem == null) return;
-        timerSystem.TimerFinishedEvent.AddListener(StopSpawning);
+        player = MovementManager.Instance.player;
+        //if (timerSystem == null) return;
+        //GameStateManager.Instance.levelManager.onRoundEnd += StopSpawning;
     }
 
     private void OnDestroy()
     {
-        if (timerSystem != null) return;
-        timerSystem.TimerFinishedEvent.RemoveListener(StopSpawning);
+        //if (timerSystem != null) return;
+        //GameStateManager.Instance.levelManager.onRoundEnd -= StopSpawning;
     }
 
     private void Update()
@@ -61,7 +61,7 @@ public class BlockSpawn : MonoBehaviour
             spawnTimer = spawnInterval;
         }
         */
-        if (!isSpawning) return;
+        if (GameStateManager.Instance.state != GameStateManager.GameState.Play) return;
 
         spawnTimer += Time.deltaTime;
         if (spawnTimer >= spawnInterval)
@@ -80,10 +80,10 @@ public class BlockSpawn : MonoBehaviour
             SpawnBlock(spawnCoords);
             blockPoolCount--;
         }
-        else
-        {
-            isSpawning = false;
-        }
+        //else
+        //{
+        //    isSpawning = false;
+        //}
     }
 
     public Vector3 CalculateCoordinate(float playerX, float playerY, float playerZ)
@@ -105,8 +105,8 @@ public class BlockSpawn : MonoBehaviour
         blockFallSpeed.fallSpeed = fallSpeed;
     }
 
-    private void StopSpawning()
-    {
-        isSpawning = false;
-    }
+    //private void StopSpawning()
+    //{
+    //    isSpawning = false;
+    //}
 }

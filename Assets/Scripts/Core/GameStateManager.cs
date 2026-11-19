@@ -8,10 +8,13 @@ public class GameStateManager
         Play,
         Pause,
         RoundOver,
+        Intermission,
         GameOver,
     }
 
     public GameState state;
+
+    public float intermissionTime; //set in LevelManager
     private static GameStateManager theInstance;
     public static GameStateManager Instance { get
         {
