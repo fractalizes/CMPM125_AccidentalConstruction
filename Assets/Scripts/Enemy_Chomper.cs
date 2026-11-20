@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.AI;
+using System.Collections;
+
+public enum Chomper_States {NeedBlock, EatingBlock };
+public class Enemy_Chomper : MonoBehaviour
+{
+    private NavMeshAgent agent;
+    private GameObject player;
+    private GameObject[] blocks;
+    private Chomper_States currentState;
+    [SerializeField] private ParticleSystem eatParticles;
+    void Awake()
+    {
+        agent = gameObject.GetComponent<NavMeshAgent>();
+        player = GameObject.Find("Player");
+        
+        currentState = Chomper_States.NeedBlock;
+}
+
+    void FixedUpdate()
+    {
+
+        switch (currentState)
+        {
+            case Chomper_States.NeedBlock:
+                GameObject target = GetClosestBlock();
+                if (target)
+                {
+                    agent.SetDestination(target.transform.position);
+                }
+                //else
+                //{
+                //    print("AGENT HAS NO TARGET");
+                //}
+                    break;
+            case Chomper_States.EatingBlock:
+                break;
+        }
+    }
+
+    private GameObject GetClosestBlock()
+    {
+        blocks = GameObject.FindGameObjectsWithTag("Block");
+        float distToBlock;
+        GameObject closestBlock = null;
+        float closestDist = 100f;
+        foreach (GameObject block in blocks)
+        {
+            distToBlock = Vector3.Distance(transform.position, block.transform.position);
+            if ( distToBlock < closestDist)
+            {
+                closestDist = distToBlock;
+                closestBlock = block;
+            }
+        }
+
+        return closestBlock;
+    }
+
+
+    private void OnCollisionStay(Collision context)
+    {
+        if (context.gameObject.tag == "Block")
+        {
+            Instantiate(eatParticles, transform.position, Quaternion.identity);
+            Destroy(context.gameObject);
+            print("eating block");
+        }
+    }
+}

@@ -6,6 +6,7 @@ public class BlockFall : MonoBehaviour
 {
     public float fallSpeed = 3f;
     private bool isLocked = false;
+    [SerializeField]private ParticleSystem blockPlacedParticles;
 
     void Update()
     {
@@ -31,6 +32,7 @@ public class BlockFall : MonoBehaviour
                 transform.position.z
             );
             isLocked = true;
+            //Instantiate(blockPlacedParticles,transform.position,Quaternion.identity); //11/19 trying to add particle effects for when the blocks land
             return;
             
 
