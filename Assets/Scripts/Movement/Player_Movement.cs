@@ -40,7 +40,7 @@ public class Player_Movement : MonoBehaviour
         SlipperyMovement();
         //BaseMovement();
 
-        print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
+        //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
         rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
     }
 
