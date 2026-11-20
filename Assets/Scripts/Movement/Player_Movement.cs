@@ -40,7 +40,7 @@ public class Player_Movement : MonoBehaviour
         SlipperyMovement();
         //BaseMovement();
 
-        //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
+        print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
         rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
     }
 
@@ -60,39 +60,36 @@ public class Player_Movement : MonoBehaviour
         if (horizontalInput != 0f)
         {
             xVelocity += velocityIncreaseRate * horizontalInput;
-            Mathf.Clamp(xVelocity, -moveSpeedCap, moveSpeedCap);
         }
         else
         {
             if (xVelocity > 0f)
             {
                 xVelocity -= velocityDecreaseRate;
-                Mathf.Clamp(xVelocity, -moveSpeedCap, moveSpeedCap);
             }
             else if (xVelocity < 0f)
             {
                 xVelocity += velocityDecreaseRate;
-                Mathf.Clamp(xVelocity, -moveSpeedCap, moveSpeedCap);
             }
         }
         if (verticalInput != 0f)
         {
             zVelocity += velocityIncreaseRate * verticalInput;
-            Mathf.Clamp(zVelocity, -moveSpeedCap, moveSpeedCap);
         }
         else
         {
             if (zVelocity > 0f)
             {
                 zVelocity -= velocityDecreaseRate;
-                Mathf.Clamp(zVelocity, -moveSpeedCap, moveSpeedCap);
             }
             else if (zVelocity < 0f)
             {
                 zVelocity += velocityDecreaseRate;
-                Mathf.Clamp(zVelocity, -moveSpeedCap, moveSpeedCap);
             }
         }
+
+        xVelocity = Mathf.Clamp(xVelocity, -moveSpeedCap, moveSpeedCap);
+        zVelocity = Mathf.Clamp(zVelocity, -moveSpeedCap, moveSpeedCap);
     }
 
     private void BaseMovement()
