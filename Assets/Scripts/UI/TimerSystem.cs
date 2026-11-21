@@ -4,37 +4,46 @@ using UnityEngine;
 
 public class TimerSystem : MonoBehaviour
 {
+    [Header("[== REFERENCES ==]")]
+    [SerializeField] private TMP_Text timerText;
+    [SerializeField] private BarTimer barTimer;
+
     [Header("[== SETTINGS ==]")]
     [SerializeField] private float startTime = 30f;
+    [SerializeField] private Color startColor = Color.white;
+    [SerializeField] private Color endColor = Color.red;
 
-    private TMP_Text timerText;
     private float timer;
-    //private bool start = false;
+    private float elapsed = 0f;
+    /*
+    private bool start = false;
 
-    //private UnityEvent startTimerEvent;
-    //private UnityEvent timerFinishedEvent;
-    //public UnityEvent TimerFinishedEvent => timerFinishedEvent;
-    //public UnityEvent StartTimerEvent => startTimerEvent;
+    private UnityEvent startTimerEvent;
+    private UnityEvent timerFinishedEvent;
+    public UnityEvent TimerFinishedEvent => timerFinishedEvent;
+    public UnityEvent StartTimerEvent => startTimerEvent;
+    */
 
     private void Awake()
     {
-        //if (timerFinishedEvent == null) timerFinishedEvent = new UnityEvent();
-        //if (startTimerEvent == null) startTimerEvent = new UnityEvent();
-        //timerFinishedEvent.AddListener(timerFinished);
-        //startTimerEvent.AddListener(startTimer);
-        GameEvents.onRoundStart += startTimer;
-        GameEvents.onRoundEnd += timerFinished;
+        /*
+        if (timerFinishedEvent == null) timerFinishedEvent = new UnityEvent();
+        if (startTimerEvent == null) startTimerEvent = new UnityEvent();
+        timerFinishedEvent.AddListener(timerFinished);
+        startTimerEvent.AddListener(startTimer);
+        */
+        GameEvents.onRoundStart += StartTimer;
+        GameEvents.onRoundEnd += TimerFinished;
     }
 
     private void OnDestroy()
     {
-        GameEvents.onRoundEnd -= timerFinished;
-        GameEvents.onRoundStart -= startTimer;
+        GameEvents.onRoundEnd -= TimerFinished;
+        GameEvents.onRoundStart -= StartTimer;
     }
 
     private void Start()
     {
-        timerText = GetComponent<TMP_Text>();
         timer = startTime;
         FormatTimerText(timer);
     }
@@ -42,15 +51,18 @@ public class TimerSystem : MonoBehaviour
     private void Update()
     {
         UpdateTimer();
+        UpdateUI();
     }
 
     private void UpdateTimer()
     {
-        if (GameStateManager.Instance.state != GameStateManager.GameState.Play && GameStateManager.Instance.state != GameStateManager.GameState.RoundOver) return;
+        bool gameStateGameOver = GameStateManager.Instance.state == GameStateManager.GameState.RoundOver;
+        if (!gameStatePlay && !gameStateGameOver) return;
 
         if (timer > 0)
         {
             timer -= Time.deltaTime;
+            elapsed += Time.deltaTime;
             FormatTimerText(timer);
         }
         else
@@ -61,23 +73,69 @@ public class TimerSystem : MonoBehaviour
         }
     }
 
+    private void UpdateUI()
+    {
+        float timerProgress = 1 - Mathf.Clamp01(elapsed / startTime);
+        barTimer.SetFillAmount(timerProgress);
+
+        // convert rgb (red, green, blue) values
+        // into hsv (hue, saturation, value) values
+        Color.RGBToHSV(
+            startColor,
+            out float startHue,
+            out float startSaturation,
+            out float startLight
+        );
+        Color.RGBToHSV(
+            endColor,
+            out float endHue,
+            out float endSaturation,
+            out float endLight
+        );
+
+        // calculate new lerp values
+        float
+            hue = Mathf.LerpAngle(
+                endHue,
+                startHue,
+                timerProgress
+            ),
+            saturation = Mathf.Lerp(
+                endSaturation,
+                startSaturation,
+                timerProgress
+            ),
+            light = Mathf.Lerp(
+                endLight,
+                startLight,
+                timerProgress
+            );
+        
+        Color progressColor = Color.HSVToRGB(
+            hue,
+            saturation,
+            light
+        );
+        timerText.color = progressColor;
+        barTimer.SetColor(progressColor);
+    }
+
     private void FormatTimerText(float timeToDisplay)
     {
         timeToDisplay = Mathf.Max(0, timeToDisplay);
         int minutes = Mathf.FloorToInt(timeToDisplay / 60);
         int seconds = Mathf.FloorToInt(timeToDisplay % 60);
-        string displayText = GameStateManager.Instance.state == GameStateManager.GameState.Play ? 
-            string.Format("Time to Recreate Structure: {0:00}:{1:00}", minutes, seconds) : string.Format("Intermission: {0:00}:{1:00}", minutes, seconds);
+        string displayText = gameStatePlay
+            ? string.Format("Time to Recreate Structure: {0:00}:{1:00}", minutes, seconds)
+            : string.Format("Intermission: {0:00}:{1:00}", minutes, seconds);
         timerText.text = displayText;
     }
 
-    private void startTimer()
+    private void StartTimer()
         => timer = startTime;
 
-    private void timerFinished()
-    {
-        StartCoroutine(finishText());
-    }
+    private void TimerFinished()
+        => StartCoroutine(finishText());
 
     IEnumerator finishText()
     {
@@ -89,4 +147,7 @@ public class TimerSystem : MonoBehaviour
         timerText.color = Color.white;
         timer = GameStateManager.Instance.intermissionTime;
     }
+
+    private bool gameStatePlay
+        => GameStateManager.Instance.state == GameStateManager.GameState.Play;
 }
