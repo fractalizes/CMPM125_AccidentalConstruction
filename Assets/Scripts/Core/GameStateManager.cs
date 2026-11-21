@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class GameStateManager
 {
     public enum GameState
@@ -23,6 +21,9 @@ public class GameStateManager
             return theInstance;
         }
     }
+
+    public bool IsState(GameState state)
+        => state == Instance.state;
 
     private GameStateManager()
     {

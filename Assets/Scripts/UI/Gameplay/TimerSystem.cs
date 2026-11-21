@@ -38,8 +38,8 @@ public class TimerSystem : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameEvents.onRoundEnd -= TimerFinished;
         GameEvents.onRoundStart -= StartTimer;
+        GameEvents.onRoundEnd -= TimerFinished;
     }
 
     private void Start()
@@ -56,7 +56,6 @@ public class TimerSystem : MonoBehaviour
 
     private void UpdateTimer()
     {
-        bool gameStateGameOver = GameStateManager.Instance.state == GameStateManager.GameState.RoundOver;
         if (!gameStatePlay && !gameStateGameOver) return;
 
         if (timer > 0)
@@ -68,8 +67,7 @@ public class TimerSystem : MonoBehaviour
         else
         {
             timer = 0;
-            if (GameStateManager.Instance.state == GameStateManager.GameState.Play)
-                GameEvents.EndRound();
+            if (gameStatePlay) GameEvents.EndRound();
         }
     }
 
@@ -149,5 +147,10 @@ public class TimerSystem : MonoBehaviour
     }
 
     private bool gameStatePlay
-        => GameStateManager.Instance.state == GameStateManager.GameState.Play;
+        => GameStateManager.Instance.IsState(GameStateManager.GameState.Play);
+        // => GameStateManager.Instance.state == GameStateManager.GameState.Play;
+
+    private bool gameStateGameOver
+        => GameStateManager.Instance.IsState(GameStateManager.GameState.GameOver);
+        // => GameStateManager.Instance.state == GameStateManager.GameState.GameOver;
 }
