@@ -23,10 +23,10 @@ public class RoundOver : MonoBehaviour
 
     private void Start()
     {
-        RemoveRoundOverMenu();
+        RemoveRoundOverMenu(true);
     }
 
-    private void RemoveRoundOverMenu()
+    private void RemoveRoundOverMenu(bool discardedBool)
     {
         roundOverGroup.alpha = 0;
         roundOverGroup.interactable = false;
@@ -45,13 +45,20 @@ public class RoundOver : MonoBehaviour
     }
 
     // TODO replace with next round logic!
+    // simple round logic -Branson 11/21
     public void NextRound()
         //=> SceneManager.LoadSceneAsync("Prototype");
-        {Debug.Log("testing!"); SceneManager.LoadSceneAsync("Prototype");}
+        {
+            //Debug.Log("testing!");
+            GameEvents.StartRound(true);
+    }
 
     public void RestartRound()
         //=> SceneManager.LoadSceneAsync("Prototype");
-        {Debug.Log("testing!!!!"); SceneManager.LoadSceneAsync("Prototype");}
+        {
+            //Debug.Log("testing!!!!");
+            GameEvents.StartRound(false);
+        }
 
     public void QuitGame()
         => Application.Quit();

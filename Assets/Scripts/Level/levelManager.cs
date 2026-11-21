@@ -7,7 +7,7 @@ public class LevelManager : MonoBehaviour
     [Header("Structures")]
     [SerializeField] private structurePattern[] possibleStructures;
     [SerializeField] private Transform displayPoint;
-    [SerializeField] private float intermissionTime = 10f;
+    public BlockSpawn blockSpawn;
     public structurePattern CurrentStructure {get; private set;}
     private GameObject currentDisplay;
 
@@ -28,11 +28,10 @@ public class LevelManager : MonoBehaviour
     }
     private void Start()
     {
-        GameStateManager.Instance.intermissionTime = intermissionTime;
-        GameEvents.StartRound();
+        GameEvents.StartRound(true);
     }
 
-    public void StartRound()
+    public void StartRound(bool useNewStructure)
     {
         GameStateManager.Instance.state = GameStateManager.GameState.Play;
         if (possibleStructures == null)
@@ -41,9 +40,13 @@ public class LevelManager : MonoBehaviour
             return; }
 
         // ava: pick rand. struct from array
-        int numberOfStructures = possibleStructures.Length;
-        int randomIndex = UnityEngine.Random.Range(0, numberOfStructures);
-        CurrentStructure ??= possibleStructures[randomIndex];
+        //Branson 11/21 added conditional
+        if (useNewStructure)
+        {
+            int numberOfStructures = possibleStructures.Length;
+            int randomIndex = Random.Range(0, numberOfStructures);
+            CurrentStructure ??= possibleStructures[randomIndex];
+        }
 
         GameEvents.RaiseStructureChosen(CurrentStructure);
     }
@@ -51,16 +54,18 @@ public class LevelManager : MonoBehaviour
     public void EndRound()
     {
         GameStateManager.Instance.state = GameStateManager.GameState.RoundOver;
+        GameStateManager.Instance.blockArray.Clear();
     }
 
-    private void RestartRound(float seconds)
+    private void RestartRound(float seconds) //assumed automatic restart sequence, probably no longer the case -B
     {
-        StartCoroutine(IRestartRound(seconds));
+        if(seconds >= 0) //Branson: conditional so Intermission period can be indefinite
+            StartCoroutine(IRestartRound(seconds));
     }
     private IEnumerator IRestartRound(float seconds)
     {
         yield return new WaitForSeconds(seconds);
-        GameEvents.StartRound();
+        GameEvents.StartRound(true);
     }
 
     private void ShowStructure(structurePattern structure)

@@ -32,6 +32,11 @@ public class Item
         return obj;
     }
 
+    public void setItem(GameObject item)
+    {
+        obj = item;
+    }
+
     public class ItemData
     {
         public float common { get; set; }
