@@ -6,14 +6,14 @@ public enum Chomper_States {NeedBlock, EatingBlock };
 public class Enemy_Chomper : MonoBehaviour
 {
     private NavMeshAgent agent;
-    private GameObject player;
-    private GameObject[] blocks;
+    //private GameObject player;
+    //private GameObject[] blocks;
     private Chomper_States currentState;
     [SerializeField] private ParticleSystem eatParticles;
     void Awake()
     {
         agent = gameObject.GetComponent<NavMeshAgent>();
-        player = GameObject.Find("Player");
+        //player = GameObject.Find("Player");
         
         currentState = Chomper_States.NeedBlock;
 }
@@ -41,21 +41,22 @@ public class Enemy_Chomper : MonoBehaviour
 
     private GameObject GetClosestBlock()
     {
-        blocks = GameObject.FindGameObjectsWithTag("Block");
-        float distToBlock;
-        GameObject closestBlock = null;
-        float closestDist = 100f;
-        foreach (GameObject block in blocks)
-        {
-            distToBlock = Vector3.Distance(transform.position, block.transform.position);
-            if ( distToBlock < closestDist)
-            {
-                closestDist = distToBlock;
-                closestBlock = block;
-            }
-        }
+        return GameStateManager.Instance.blockArray.FindClosest(transform.position);
+        //blocks = GameObject.FindGameObjectsWithTag("Block");
+        //float distToBlock;
+        //GameObject closestBlock = null;
+        //float closestDist = 100f;
+        //foreach (GameObject block in blocks)
+        //{
+        //    distToBlock = Vector3.Distance(transform.position, block.transform.position);
+        //    if ( distToBlock < closestDist)
+        //    {
+        //        closestDist = distToBlock;
+        //        closestBlock = block;
+        //    }
+        //}
 
-        return closestBlock;
+        //return closestBlock;
     }
 
 
@@ -64,7 +65,7 @@ public class Enemy_Chomper : MonoBehaviour
         if (context.gameObject.tag == "Block")
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
-            Destroy(context.gameObject);
+            GameEvents.BlockDepawned(context.gameObject);
             print("eating block");
         }
     }
