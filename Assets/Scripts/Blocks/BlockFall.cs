@@ -31,6 +31,14 @@ public class BlockFall : MonoBehaviour
                 transform.position.z
             );
             isLocked = true;
+            Debug.Log("Updating stats");
+            BlockStats.Instance.UpdateExisting(1);
+            /* TODO
+             * if placement == correctSpot
+             *  then blockStats.UpdateCorrect(1)
+             * else
+             *  then blockStats.UpdateWrong(1)
+            */
             //Instantiate(blockPlacedParticles,transform.position,Quaternion.identity); //11/19 trying to add particle effects for when the blocks land
             return;
             
