@@ -65,7 +65,8 @@ public class Enemy_Chomper : MonoBehaviour
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
             Destroy(context.gameObject);
-            print("eating block");
+            print("eating block"); 
+            BlockStats.Instance.UpdateExisting(-1);
         }
     }
 }
