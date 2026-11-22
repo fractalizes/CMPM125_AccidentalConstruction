@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class BlockFall : MonoBehaviour
 {
+    public BlockStats blockStats;
     public float fallSpeed = 3f;
     private bool isLocked = false;
     [SerializeField]private ParticleSystem blockPlacedParticles;
@@ -13,8 +14,6 @@ public class BlockFall : MonoBehaviour
         if (isLocked) return;
 
         float step = fallSpeed * Time.deltaTime;
-
-        // TODO TODO TODO Pass directly through the player or shove the player aside
         // Detect floor or other blocks below while ignoring adjacent side blocks
         // Credit: AI helped
         if (Physics.BoxCast
