@@ -12,6 +12,7 @@ public class BlockStats : MonoBehaviour
     private int existingCount = 0;
     private int correctCount = 0;
     private int wrongCount = 0;
+    public BlockArray blockArray;
 
     private void Awake()
     {
@@ -24,36 +25,60 @@ public class BlockStats : MonoBehaviour
             Destroy(gameObject);
         }
 
+        blockArray = new BlockArray();
+        GameEvents.onRoundStart += ResetStats;
         GameEvents.onBlockSpawn += addPoint;
         GameEvents.onBlockDespawn += removePoint;
+        GameEvents.onCorrectScore += UpdateCorrect;
+        GameEvents.onIncorrectScore += UpdateWrong;
     }
 
     private void OnDestroy()
     {
+        GameEvents.onRoundStart -= ResetStats;
         GameEvents.onBlockSpawn -= addPoint;
         GameEvents.onBlockDespawn -= removePoint;
+        GameEvents.onCorrectScore -= UpdateCorrect;
+        GameEvents.onIncorrectScore -= UpdateWrong;
     }
 
-    private void addPoint(GameObject throwaway) => existingCount++;
-    private void removePoint(GameObject throwaway) => existingCount--;
     public void UpdateExisting(int changeVal) //depreciated 11/23; updates via events now - Branson
     {
         existingCount += changeVal;
         existingText.text = existingCount.ToString();
     }
 
+    private void addPoint(GameObject throwaway)
+    {
+        existingCount++;
+        existingText.text = existingCount.ToString();
+    }
+    private void removePoint(GameObject throwaway)
+    {
+        existingCount--;
+        existingText.text = existingCount.ToString();
+    }
+
     public void UpdateCorrect(int changeVal)
     {
-        // TODO
+        correctCount += changeVal;
+        correctText.text = correctCount.ToString();
     }
 
     public void UpdateWrong(int changeVal)
     {
-        // TODO
+        wrongCount += changeVal;
+        wrongText.text = wrongCount.ToString();
     }
 
-    public void ResetStats()
+    public void ResetStats(bool discardedBool)
     {
+        //existingCount and correctCount account for themselves when blocks are removed
+        UpdateWrong(-wrongCount);
+    }
 
+    public int GetCorrect()
+    {
+        return correctCount;
     }
 }

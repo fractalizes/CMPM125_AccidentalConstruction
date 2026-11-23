@@ -21,8 +21,8 @@ public class BlockFall : MonoBehaviour
     }
     void Start()
     {
-        ignoreLayers = LayerMask.GetMask(new string[] { "Falling", "Player" });
-        GetComponent<BoxCollider>().excludeLayers = LayerMask.GetMask("Player"); //sadly doesn't make it pass through the player :C -Branson
+        ignoreLayers = LayerMask.GetMask("Falling");
+        GetComponent<BoxCollider>().excludeLayers = LayerMask.GetMask("Ignore Raycast");
         this.gameObject.layer = LayerMask.NameToLayer("Falling");
     }
 
@@ -52,7 +52,7 @@ public class BlockFall : MonoBehaviour
             isLocked = true;
             this.gameObject.layer = LayerMask.NameToLayer("Default");
             GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
-            Debug.Log("Updating stats");
+            //Debug.Log("Updating stats");
             if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject); //BlockStats.Instance.UpdateExisting(1); replaced 11/23; using events to update instead = Branson
             /* TODO
              * if placement == correctSpot

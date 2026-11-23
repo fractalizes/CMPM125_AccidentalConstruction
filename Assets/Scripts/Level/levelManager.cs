@@ -35,7 +35,7 @@ public class LevelManager : MonoBehaviour
     {
         GameStateManager.Instance.state = GameStateManager.GameState.Play;
         //Clear any existing blocks
-        GameStateManager.Instance.blockArray.Clear();
+        BlockStats.Instance.blockArray.Clear();
         if (possibleStructures == null)
         {
             Debug.LogError("missing struct", this);
@@ -74,7 +74,8 @@ public class LevelManager : MonoBehaviour
         //destroy struct
         if (currentDisplay != null)
         {
-            Destroy(currentDisplay); }
+            Destroy(currentDisplay);
+        }
 
         Transform spawnParent;
         if (displayPoint != null)
@@ -83,5 +84,6 @@ public class LevelManager : MonoBehaviour
         } else {
             spawnParent = transform; }
         currentDisplay = Instantiate(structure.prefab, spawnParent.position, spawnParent.rotation, spawnParent); // this line is to spawn the prefab
+        
     }
 }

@@ -9,6 +9,7 @@ public class BlockArray
         list = new List<GameObject>();
         GameEvents.onBlockSpawn += Add;
         GameEvents.onBlockDespawn += Remove;
+        GameEvents.onRoundEnd += Penalty;
     }
 
     private void Add(GameObject obj)
@@ -28,6 +29,12 @@ public class BlockArray
             GameEvents.BlockDepawned(list.ElementAt(i));
         }
     }
+
+    public void Penalty()
+    {
+        GameEvents.IncorrectScore(list.Count - BlockStats.Instance.GetCorrect());
+    }
+
     public GameObject FindClosest(Vector3 position) // cool solution to this problem: https://stackoverflow.com/questions/2736236/how-to-use-linq-to-find-the-minimum
     {
         if(list.Count == 0) return null;
