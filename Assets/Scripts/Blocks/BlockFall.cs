@@ -47,4 +47,9 @@ public class BlockFall : MonoBehaviour
         }
         transform.Translate(Vector3.down * step, Space.World); // Fall
     }
+
+    public void Unlock()
+    {
+        isLocked = false;
+    }
 }

@@ -37,7 +37,8 @@ public class Player_Movement : MonoBehaviour
     private void FixedUpdate()
     {
         MatchInputToCamera(); // AVA ADDED 11/19
-        SlipperyMovement();
+        if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) //Branson added 11/21; TODO: move player to spawnpoint on round start
+            SlipperyMovement();
         //BaseMovement();
 
         //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);

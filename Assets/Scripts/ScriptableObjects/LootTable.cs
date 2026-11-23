@@ -2,14 +2,16 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [CreateAssetMenu(fileName = "LootTable", menuName = "Scriptable Objects/LootTable")]
 public class LootTable : ScriptableObject
 {
     //https://youtu.be/PVOVIxNxxeQ?si=MebGyyO7IILOteM6 for info on ScriptableObject use & https://on.unity.com/33PzcJR
-    [SerializeField] private WeightedItem[] table;
+    public WeightedItem[] table;
     private SerializableTable[] rareTable = new SerializableTable[5];
     private Item reference = new Item();
     [SerializeField] private SerializableTable common = new SerializableTable();
@@ -35,6 +37,14 @@ public class LootTable : ScriptableObject
     void OnDisable()
     {
 
+    }
+
+    public void newTable(int size)
+    {
+        if(table != null)
+            table = new WeightedItem[size];
+        else
+            EditorGUILayout.HelpBox($"A table already exists for {table}", MessageType.Warning);
     }
 
     public virtual GameObject dropItem() //please keep one table empty when using this

@@ -129,8 +129,11 @@ public class TimerSystem : MonoBehaviour
         timerText.text = displayText;
     }
 
-    private void StartTimer()
-        => timer = startTime;
+    private void StartTimer(bool discardedBool)
+    {
+        timer = startTime;
+        elapsed = 0f;
+    }
 
     private void TimerFinished()
         => StartCoroutine(finishText());
@@ -140,10 +143,10 @@ public class TimerSystem : MonoBehaviour
         timerText.text = "TIME IS UP!";
         timerText.color = Color.red;
         yield return new WaitForSeconds(3);
-        GameEvents.RoundIntermission(GameStateManager.Instance.intermissionTime);
+        //GameEvents.RoundIntermission(GameStateManager.Instance.intermissionTime);
         timerText.text = " ";
         timerText.color = Color.white;
-        timer = GameStateManager.Instance.intermissionTime;
+        //timer = GameStateManager.Instance.intermissionTime;
     }
 
     private bool gameStatePlay

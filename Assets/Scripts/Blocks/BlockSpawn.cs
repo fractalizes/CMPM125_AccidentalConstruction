@@ -12,6 +12,7 @@
 */
 
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class BlockSpawn : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class BlockSpawn : MonoBehaviour
 
     [Header("[== OBJ REFERENCES ==]]")]
     [SerializeField] private GameObject blockPrefab;
+    public ObjectPool<GameObject> blockPool;
 
     [Header("[== SPAWN SETTINGS ==]")]
     [SerializeField] private float spawnInterval = 2f;
@@ -35,12 +37,21 @@ public class BlockSpawn : MonoBehaviour
     private void Start()
     {
         player = MovementManager.Instance.player;
+        blockPool = new ObjectPool<GameObject>(
+            createFunc: SpawnBlock,
+            actionOnGet: GetBlock,
+            actionOnRelease: DespawnBlock,
+            actionOnDestroy: DestroyBlock,
+            maxSize: blockPoolCount
+        );
+        GameEvents.onBlockDespawn += Despawn;
         //if (timerSystem == null) return;
         //GameStateManager.Instance.levelManager.onRoundEnd += StopSpawning;
     }
 
     private void OnDestroy()
     {
+        GameEvents.onBlockDespawn -= Despawn;
         //if (timerSystem != null) return;
         //GameStateManager.Instance.levelManager.onRoundEnd -= StopSpawning;
     }
@@ -77,7 +88,8 @@ public class BlockSpawn : MonoBehaviour
         {
             Transform playerPos = player.GetComponent<Transform>();
             Vector3 spawnCoords = CalculateCoordinate(playerPos.position.x, playerPos.position.y, playerPos.position.z);
-            SpawnBlock(spawnCoords);
+            GameObject block = blockPool.Get();
+            block.transform.position = spawnCoords;
             blockPoolCount--;
         }
         //else
@@ -97,12 +109,43 @@ public class BlockSpawn : MonoBehaviour
         return new Vector3(roundedX, targetY, roundedZ);
     }
 
-    public void SpawnBlock(Vector3 spawnCoords)
+    //Branson: 11/21 changed to actually use pooling system
+    public GameObject SpawnBlock()
     {
         // Clone prefab at spawn corods (Used Google AI to debug here)
-        GameObject newBlock = Instantiate(blockPrefab, spawnCoords, Quaternion.identity);
+        GameObject newBlock = Instantiate(blockPrefab);
+        newBlock.name = "block";
         BlockFall blockFallSpeed = newBlock.AddComponent<BlockFall>();
         blockFallSpeed.fallSpeed = fallSpeed;
+        newBlock.SetActive(false);
+
+        return newBlock;
+    }
+    //pool functions
+    public void GetBlock(GameObject block)
+    {
+        block.SetActive(true);
+        Transform playerPos = player.GetComponent<Transform>();
+        Vector3 spawnCoords = CalculateCoordinate(playerPos.position.x, playerPos.position.y, playerPos.position.z);
+        block.transform.position = spawnCoords;
+        block.GetComponent<BlockFall>().Unlock();
+        GameEvents.BlockSpawned(block);
+    }
+
+    public void DespawnBlock(GameObject block)
+    {
+        block.SetActive(false);
+        blockPoolCount++;
+        //GameEvents.BlockDepawned(block); //triggered by Enemy_Chomper so this is redundant
+    }
+    private void Despawn(GameObject block)
+    {
+        blockPool.Release(block);
+    }
+
+    public void DestroyBlock(GameObject block)
+    {
+        Destroy(block);
     }
 
     //private void StopSpawning()

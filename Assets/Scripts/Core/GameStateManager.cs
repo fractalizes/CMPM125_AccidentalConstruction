@@ -11,8 +11,9 @@ public class GameStateManager
     }
 
     public GameState state;
-
-    public float intermissionTime; //set in LevelManager
+    public LevelManager levelManager;
+    public BlockArray blockArray;
+    public float intermissionTime = 10f;
     private static GameStateManager theInstance;
     public static GameStateManager Instance { get
         {
@@ -27,6 +28,6 @@ public class GameStateManager
 
     private GameStateManager()
     {
-
+        blockArray = new BlockArray();
     }
 }

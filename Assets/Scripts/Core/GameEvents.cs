@@ -1,12 +1,24 @@
 using System;
+using Unity.Burst;
+using UnityEngine;
 public static class GameEvents
 {
+    //structure events
     public static event Action<structurePattern> StructureChosen;
-    public static event Action onRoundStart;
+    //gamestate events
+    public static event Action<bool> onRoundStart; //true if new structure, false if not
     public static event Action onRoundEnd;
     public static event Action<float> onRoundIntermission;
+    //itempooling
+    public static event Action<GameObject> onBlockSpawn;
+    public static event Action<GameObject> onBlockDespawn;
+    //structure call
     public static void RaiseStructureChosen(structurePattern structure) => StructureChosen?.Invoke(structure);
-    public static void StartRound() => onRoundStart?.Invoke(); 
+    //gamestate calls
+    public static void StartRound(bool newStructure) => onRoundStart?.Invoke(newStructure); 
     public static void EndRound() => onRoundEnd?.Invoke();
     public static void RoundIntermission(float seconds) => onRoundIntermission?.Invoke(seconds);
+    //itempooling
+    public static void BlockSpawned(GameObject obj) => onBlockSpawn?.Invoke(obj);
+    public static void BlockDepawned(GameObject obj) => onBlockDespawn?.Invoke(obj);
 }
