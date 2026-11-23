@@ -241,6 +241,7 @@ MonoBehaviour:
   existingText: {fileID: 1359597484}
   correctText: {fileID: 210899904}
   wrongText: {fileID: 634888883}
+  validator: {fileID: 234082274}
 --- !u!1 &186690196
 GameObject:
   m_ObjectHideFlags: 0
@@ -3434,7 +3435,7 @@ GameObject:
   - component: {fileID: 1877911682}
   - component: {fileID: 1877911681}
   - component: {fileID: 1877911686}
-  m_Layer: 2
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3468,6 +3469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 777cafb774cca204e924ba3146a7d2ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  fallLimitY: -10
 --- !u!54 &1877911682
 Rigidbody:
   m_ObjectHideFlags: 0

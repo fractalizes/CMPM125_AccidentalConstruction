@@ -12,6 +12,8 @@ public class Player_Movement : MonoBehaviour
     private Vector2 playerInput;
 
     private Vector2 rawInput; //AVA ADDED 11/19
+    private Vector3 spawnPosition;
+    [SerializeField] private float fallLimitY = -10f;
     private GameObject player;
     private Rigidbody rb;
     private  float playerMoveSpeed;
@@ -24,7 +26,15 @@ public class Player_Movement : MonoBehaviour
         player = GameObject.Find("Player");
         MovementManager.Instance.player = player;
         MovementManager.Instance.PlayerController = this;
+        spawnPosition = player.transform.position;
+        GameEvents.onRoundStart += ResetPlayer;
     }
+
+    private void OnDestroy()
+    {
+        GameEvents.onRoundStart -= ResetPlayer;
+  }
+
     void Start()
     {
         rb = player.GetComponent<Rigidbody>();
@@ -36,13 +46,21 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void FixedUpdate()
     {
+        if (player.transform.position.y < fallLimitY) ResetPlayer(false);
         MatchInputToCamera(); // AVA ADDED 11/19
-        if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) //Branson added 11/21; TODO: move player to spawnpoint on round start
+        if (GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) //Branson added 11/21
+        {
             SlipperyMovement();
-        //BaseMovement();
+        }
+        else //ava added
+        {
+            xVelocity = 0f; // ava added stops sideawy
+            zVelocity = 0f;
+        }
+           
 
-        //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
-        rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
+            //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
+            rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
     }
 
 
@@ -116,6 +134,19 @@ public class Player_Movement : MonoBehaviour
         horizontalInput = turnedDirection.x;
         verticalInput = turnedDirection.z;
     }
+
+    private void ResetPlayer(bool discardedBool) //ava added 11/23
+    {
+        if (rb == null) rb = player.GetComponent<Rigidbody>();
+        rb.position = spawnPosition;
+        player.transform.position = spawnPosition;
+        rb.linearVelocity = Vector3.zero;
+        xVelocity = 0f;
+        zVelocity = 0f;
+  }
+
+
+
     public Vector2 getPosition()
     {
         return new Vector2(player.transform.position.x, player.transform.position.y);

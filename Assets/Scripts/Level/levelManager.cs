@@ -47,9 +47,9 @@ public class LevelManager : MonoBehaviour
         {
             int numberOfStructures = possibleStructures.Length;
             int randomIndex = Random.Range(0, numberOfStructures);
-            CurrentStructure ??= possibleStructures[randomIndex];
+            CurrentStructure = possibleStructures[randomIndex]; // ava added - always replace the structure with the new random pick
         }
-
+        Debug.Log("round started with structure " + CurrentStructure.displayName); // ava added - prints the chosen structure in the console so you can check it changes
         GameEvents.RaiseStructureChosen(CurrentStructure);
     }
 

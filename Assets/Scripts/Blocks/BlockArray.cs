@@ -32,7 +32,7 @@ public class BlockArray
 
     public void Penalty()
     {
-        GameEvents.IncorrectScore(list.Count - BlockStats.Instance.GetCorrect());
+       // GameEvents.IncorrectScore(list.Count - BlockStats.Instance.GetCorrect());
     }
 
     public GameObject FindClosest(Vector3 position) // cool solution to this problem: https://stackoverflow.com/questions/2736236/how-to-use-linq-to-find-the-minimum

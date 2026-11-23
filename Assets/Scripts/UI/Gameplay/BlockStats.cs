@@ -13,6 +13,7 @@ public class BlockStats : MonoBehaviour
     private int correctCount = 0;
     private int wrongCount = 0;
     public BlockArray blockArray;
+    [SerializeField] private StructureValidator validator;
 
     private void Awake()
     {
@@ -50,13 +51,11 @@ public class BlockStats : MonoBehaviour
 
     private void addPoint(GameObject throwaway)
     {
-        existingCount++;
-        existingText.text = existingCount.ToString();
+        RecalculateScore();
     }
     private void removePoint(GameObject throwaway)
     {
-        existingCount--;
-        existingText.text = existingCount.ToString();
+        RecalculateScore();
     }
 
     public void UpdateCorrect(int changeVal)
@@ -73,9 +72,37 @@ public class BlockStats : MonoBehaviour
 
     public void ResetStats(bool discardedBool)
     {
-        //existingCount and correctCount account for themselves when blocks are removed
-        UpdateWrong(-wrongCount);
+        RecalculateScore(); // a fresh count at round start puts every number back to the truth
     }
+
+
+    private void RecalculateScore()
+    {
+        int landed = 0;
+        int correct = 0;
+
+        foreach (GameObject block in blockArray.list)
+        {
+            BlockFall fall = block.GetComponent<BlockFall>();
+            if (fall == null || !fall.CanDestroy()) continue;
+            // a - This is what stops floating blocks from being counted in the total
+
+            landed++;
+            if (validator != null && validator.IsCorrectCell(block.transform.position))
+            {
+                correct++;
+            }
+        }
+
+        existingCount = landed;
+        correctCount = correct;
+        wrongCount = landed - correct;
+
+        existingText.text = existingCount.ToString();
+        correctText.text = correctCount.ToString();
+        wrongText.text = wrongCount.ToString();
+    }
+
 
     public int GetCorrect()
     {
