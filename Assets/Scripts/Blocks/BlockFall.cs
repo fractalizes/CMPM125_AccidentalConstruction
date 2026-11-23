@@ -4,10 +4,27 @@ using UnityEngine;
 
 public class BlockFall : MonoBehaviour
 {
-    public BlockStats blockStats;
+    //public BlockStats blockStats;
     public float fallSpeed = 3f;
     private bool isLocked = false;
-    [SerializeField]private ParticleSystem blockPlacedParticles;
+    private LayerMask ignoreLayers;
+    [SerializeField] private ParticleSystem blockPlacedParticles;
+
+    void Awake()
+    {
+        GameEvents.onRoundEnd += CleanUnfallen;
+    }
+
+    private void OnDestroy()
+    {
+        GameEvents.onRoundEnd -= CleanUnfallen;
+    }
+    void Start()
+    {
+        ignoreLayers = LayerMask.GetMask(new string[] { "Falling", "Player" });
+        GetComponent<BoxCollider>().excludeLayers = LayerMask.GetMask("Player"); //sadly doesn't make it pass through the player :C -Branson
+        this.gameObject.layer = LayerMask.NameToLayer("Falling");
+    }
 
     void Update()
     {
@@ -17,13 +34,15 @@ public class BlockFall : MonoBehaviour
         // Detect floor or other blocks below while ignoring adjacent side blocks
         // Credit: AI helped
         if (Physics.BoxCast
-            (transform.position, 
-            new Vector3(0.45f, 0.45f, 0.45f), 
-            Vector3.down, 
-            out RaycastHit hit, 
-            Quaternion.identity, 
+            (transform.position,
+            new Vector3(0.45f, 0.45f, 0.45f),
+            Vector3.down,
+            out RaycastHit hit,
+            Quaternion.identity,
             step + 0.05f))
         {
+            //ignore player
+            if ((ignoreLayers & (1 << hit.collider.gameObject.layer)) != 0) return; // Branson: layermask help https://discussions.unity.com/t/checking-if-a-layer-is-in-a-layer-mask/860331/3
             float snapY = hit.point.y + 0.5f;
             transform.position = new Vector3(
                 transform.position.x,
@@ -31,8 +50,10 @@ public class BlockFall : MonoBehaviour
                 transform.position.z
             );
             isLocked = true;
+            this.gameObject.layer = LayerMask.NameToLayer("Default");
+            GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
             Debug.Log("Updating stats");
-            BlockStats.Instance.UpdateExisting(1);
+            if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject); //BlockStats.Instance.UpdateExisting(1); replaced 11/23; using events to update instead = Branson
             /* TODO
              * if placement == correctSpot
              *  then blockStats.UpdateCorrect(1)
@@ -41,9 +62,9 @@ public class BlockFall : MonoBehaviour
             */
             //Instantiate(blockPlacedParticles,transform.position,Quaternion.identity); //11/19 trying to add particle effects for when the blocks land
             return;
-            
 
-            
+
+
         }
         transform.Translate(Vector3.down * step, Space.World); // Fall
     }
@@ -51,5 +72,16 @@ public class BlockFall : MonoBehaviour
     public void Unlock()
     {
         isLocked = false;
+    }
+
+    public bool CanDestroy() 
+    { 
+        return isLocked;
+    }
+
+    private void CleanUnfallen()
+    {
+        if(!isLocked)
+            GameEvents.BlockSpawned(this.gameObject); //adds it to array to be cleaned later
     }
 }

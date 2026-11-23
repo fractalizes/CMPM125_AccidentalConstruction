@@ -129,7 +129,6 @@ public class BlockSpawn : MonoBehaviour
         Vector3 spawnCoords = CalculateCoordinate(playerPos.position.x, playerPos.position.y, playerPos.position.z);
         block.transform.position = spawnCoords;
         block.GetComponent<BlockFall>().Unlock();
-        GameEvents.BlockSpawned(block);
     }
 
     public void DespawnBlock(GameObject block)

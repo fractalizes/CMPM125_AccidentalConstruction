@@ -1119,7 +1119,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b3ba7a274ec68d649a6b79f5ee0c87cd, type: 2}
   - {fileID: 11400000, guid: 7f591e7276a080b4186dea188ec39426, type: 2}
   displayPoint: {fileID: 301072719}
-  intermissionTime: 10
+  blockSpawn: {fileID: 0}
 --- !u!1 &398131077
 GameObject:
   m_ObjectHideFlags: 0
@@ -1334,7 +1334,7 @@ GameObject:
   - component: {fileID: 480443124}
   - component: {fileID: 480443123}
   - component: {fileID: 480443122}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3353,7 +3353,7 @@ GameObject:
   - component: {fileID: 1877911682}
   - component: {fileID: 1877911681}
   - component: {fileID: 1877911686}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}

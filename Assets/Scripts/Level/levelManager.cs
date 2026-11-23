@@ -34,6 +34,8 @@ public class LevelManager : MonoBehaviour
     public void StartRound(bool useNewStructure)
     {
         GameStateManager.Instance.state = GameStateManager.GameState.Play;
+        //Clear any existing blocks
+        GameStateManager.Instance.blockArray.Clear();
         if (possibleStructures == null)
         {
             Debug.LogError("missing struct", this);
@@ -54,7 +56,6 @@ public class LevelManager : MonoBehaviour
     public void EndRound()
     {
         GameStateManager.Instance.state = GameStateManager.GameState.RoundOver;
-        GameStateManager.Instance.blockArray.Clear();
     }
 
     private void RestartRound(float seconds) //assumed automatic restart sequence, probably no longer the case -B

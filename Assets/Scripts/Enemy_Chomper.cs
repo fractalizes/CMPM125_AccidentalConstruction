@@ -62,7 +62,7 @@ public class Enemy_Chomper : MonoBehaviour
 
     private void OnCollisionStay(Collision context)
     {
-        if (context.gameObject.tag == "Block")
+        if (context.gameObject.tag == "Block" && context.gameObject.GetComponent<BlockFall>().CanDestroy())
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
             GameEvents.BlockDepawned(context.gameObject);

@@ -23,9 +23,20 @@ public class BlockStats : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        GameEvents.onBlockSpawn += addPoint;
+        GameEvents.onBlockDespawn += removePoint;
     }
-    
-    public void UpdateExisting(int changeVal)
+
+    private void OnDestroy()
+    {
+        GameEvents.onBlockSpawn -= addPoint;
+        GameEvents.onBlockDespawn -= removePoint;
+    }
+
+    private void addPoint(GameObject throwaway) => existingCount++;
+    private void removePoint(GameObject throwaway) => existingCount--;
+    public void UpdateExisting(int changeVal) //depreciated 11/23; updates via events now - Branson
     {
         existingCount += changeVal;
         existingText.text = existingCount.ToString();
