@@ -8,6 +8,7 @@ public class BlockFall : MonoBehaviour
     public float fallSpeed = 3f;
     private bool isLocked = false;
     private LayerMask ignoreLayers;
+    private LayerMask landOnLayers;
     [SerializeField] private ParticleSystem blockPlacedParticles;
 
     void Awake()
@@ -24,6 +25,7 @@ public class BlockFall : MonoBehaviour
         ignoreLayers = LayerMask.GetMask("Falling");
         GetComponent<BoxCollider>().excludeLayers = LayerMask.GetMask("Ignore Raycast");
         this.gameObject.layer = LayerMask.NameToLayer("Falling");
+        landOnLayers = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
     }
 
     void Update()
@@ -39,7 +41,9 @@ public class BlockFall : MonoBehaviour
             Vector3.down,
             out RaycastHit hit,
             Quaternion.identity,
-            step + 0.05f))
+            step + 0.05f,
+            landOnLayers,
+            QueryTriggerInteraction.Ignore))//)) //ava added last two lines here
         {
             //ignore player
             if ((ignoreLayers & (1 << hit.collider.gameObject.layer)) != 0) return; // Branson: layermask help https://discussions.unity.com/t/checking-if-a-layer-is-in-a-layer-mask/860331/3
@@ -50,7 +54,7 @@ public class BlockFall : MonoBehaviour
                 transform.position.z
             );
             isLocked = true;
-            this.gameObject.layer = LayerMask.NameToLayer("Default");
+            this.gameObject.layer = LayerMask.NameToLayer("Default"); // ava changed to placed 11/23
             GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
             //Debug.Log("Updating stats");
             if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject); //BlockStats.Instance.UpdateExisting(1); replaced 11/23; using events to update instead = Branson

@@ -1,10 +1,13 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
+using System.Collections.Generic;
 
 public class StructureValidator : MonoBehaviour
 {
     [SerializeField] private Transform structCheckPoint;
+    private GameObject currentTemplate;
+    private List<Vector3Int> targetCells = new List<Vector3Int>();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Awake()
@@ -29,9 +32,24 @@ public class StructureValidator : MonoBehaviour
 
     private void ShowStructure(structurePattern structure)
     {
+        if (currentTemplate != null)
+        {
+            Destroy(currentTemplate);
+        }
+
         Transform checkerSpawn = structCheckPoint.transform;
-        GameObject templateOutline = Instantiate(structure.prefab, checkerSpawn.position, checkerSpawn.rotation, checkerSpawn); //this line is to spawn the template outline to fill in -Branson
-        DisableCollision(templateOutline);
+        currentTemplate = Instantiate(structure.prefab, checkerSpawn.position, checkerSpawn.rotation, checkerSpawn); // ava - same spawn as before, but now we remember it
+        DisableCollision(currentTemplate);
+
+        // write down the grid cell of every cube in the outline
+        targetCells.Clear();
+        foreach (Transform child in currentTemplate.transform)
+        {
+            child.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            child.GetComponent<BoxCollider>().enabled = false;
+        }
+        Debug.Log("Target cells this round: " + string.Join(", ", targetCells));
+
     }
 
     //helper function
@@ -44,5 +62,11 @@ public class StructureValidator : MonoBehaviour
             child.GetComponent<BoxCollider>().isTrigger = true;
             child.AddComponent<BlockTrigger>(); //add OnTrigger function
         }
+    }
+    //is a block at this position in a correct spot?
+    public bool IsCorrectCell(Vector3 blockPosition)
+    {
+        Vector3Int blockCell = Vector3Int.RoundToInt(blockPosition); //which grid cell the block sits in
+        return targetCells.Contains(blockCell); // true if that cell is part of the structure, false if not
     }
 }
