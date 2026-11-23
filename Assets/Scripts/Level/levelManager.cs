@@ -34,6 +34,8 @@ public class LevelManager : MonoBehaviour
     public void StartRound(bool useNewStructure)
     {
         GameStateManager.Instance.state = GameStateManager.GameState.Play;
+        //Clear any existing blocks
+        BlockStats.Instance.blockArray.Clear();
         if (possibleStructures == null)
         {
             Debug.LogError("missing struct", this);
@@ -54,7 +56,6 @@ public class LevelManager : MonoBehaviour
     public void EndRound()
     {
         GameStateManager.Instance.state = GameStateManager.GameState.RoundOver;
-        GameStateManager.Instance.blockArray.Clear();
     }
 
     private void RestartRound(float seconds) //assumed automatic restart sequence, probably no longer the case -B
@@ -73,7 +74,8 @@ public class LevelManager : MonoBehaviour
         //destroy struct
         if (currentDisplay != null)
         {
-            Destroy(currentDisplay); }
+            Destroy(currentDisplay);
+        }
 
         Transform spawnParent;
         if (displayPoint != null)
@@ -82,5 +84,6 @@ public class LevelManager : MonoBehaviour
         } else {
             spawnParent = transform; }
         currentDisplay = Instantiate(structure.prefab, spawnParent.position, spawnParent.rotation, spawnParent); // this line is to spawn the prefab
+        
     }
 }

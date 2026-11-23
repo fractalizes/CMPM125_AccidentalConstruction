@@ -12,6 +12,9 @@ public static class GameEvents
     //itempooling
     public static event Action<GameObject> onBlockSpawn;
     public static event Action<GameObject> onBlockDespawn;
+    //scoring
+    public static event Action<int> onCorrectScore;
+    public static event Action<int> onIncorrectScore;
     //structure call
     public static void RaiseStructureChosen(structurePattern structure) => StructureChosen?.Invoke(structure);
     //gamestate calls
@@ -21,4 +24,7 @@ public static class GameEvents
     //itempooling
     public static void BlockSpawned(GameObject obj) => onBlockSpawn?.Invoke(obj);
     public static void BlockDepawned(GameObject obj) => onBlockDespawn?.Invoke(obj);
+    //scoring
+    public static void CorrectScore(int score) => onCorrectScore?.Invoke(score);
+    public static void IncorrectScore(int score) => onIncorrectScore?.Invoke(score);
 }

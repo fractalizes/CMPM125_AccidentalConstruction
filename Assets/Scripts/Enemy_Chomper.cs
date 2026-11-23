@@ -24,6 +24,7 @@ public class Enemy_Chomper : MonoBehaviour
         switch (currentState)
         {
             case Chomper_States.NeedBlock:
+                if (!GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) return; //don't eat blocks if round over -Branson 11/23
                 GameObject target = GetClosestBlock();
                 if (target)
                 {
@@ -41,7 +42,7 @@ public class Enemy_Chomper : MonoBehaviour
 
     private GameObject GetClosestBlock()
     {
-        return GameStateManager.Instance.blockArray.FindClosest(transform.position);
+        return BlockStats.Instance.blockArray.FindClosest(transform.position);
         //blocks = GameObject.FindGameObjectsWithTag("Block");
         //float distToBlock;
         //GameObject closestBlock = null;
@@ -62,11 +63,11 @@ public class Enemy_Chomper : MonoBehaviour
 
     private void OnCollisionStay(Collision context)
     {
-        if (context.gameObject.tag == "Block")
+        if (context.gameObject.tag == "Block" && context.gameObject.GetComponent<BlockFall>().CanDestroy())
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
             GameEvents.BlockDepawned(context.gameObject);
-            print("eating block");
+            //print("eating block");
         }
     }
 }
