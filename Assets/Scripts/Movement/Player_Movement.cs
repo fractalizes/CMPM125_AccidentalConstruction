@@ -12,6 +12,7 @@ public class Player_Movement : MonoBehaviour
     private Vector2 playerInput;
 
     private Vector2 rawInput; //AVA ADDED 11/19
+    private float jumpInput; //Branson added 11/24
     private Vector3 spawnPosition;
     [SerializeField] private float fallLimitY = -10f;
     private GameObject player;
@@ -51,6 +52,7 @@ public class Player_Movement : MonoBehaviour
         if (GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) //Branson added 11/21
         {
             SlipperyMovement();
+            Hop();
         }
         else //ava added
         {
@@ -72,6 +74,22 @@ public class Player_Movement : MonoBehaviour
         rawInput = context.ReadValue<Vector2>(); // AVA ADDED 11/19 
         //print("horizontalInput: " + horizontalInput + "          vertial Input: " + verticalInput);
         OnMove?.Invoke();
+    }
+
+    public void Jump(InputAction.CallbackContext context)
+    {
+        jumpInput = context.ReadValue<float>();
+    }
+
+    private void Hop()
+    {
+        if (jumpInput > 0f && isGrounded())
+            rb.AddForce(Vector3.up * 6f, ForceMode.Impulse);
+    }
+
+    private bool isGrounded() //isGrounded solution https://discussions.unity.com/t/how-can-i-check-if-my-rigidbody-player-is-grounded/256346
+    {
+        return rb.linearVelocity.y == 0;
     }
 
     private void SlipperyMovement()
@@ -117,8 +135,6 @@ public class Player_Movement : MonoBehaviour
         zVelocity = verticalInput * playerMoveSpeed;
     }
 
-    //probably useful for blockfalling script
-
     //added 11/19 to make movement relative to camera direction
     private void MatchInputToCamera()
     {
@@ -146,7 +162,7 @@ public class Player_Movement : MonoBehaviour
   }
 
 
-
+    //probably useful for blockfalling script
     public Vector2 getPosition()
     {
         return new Vector2(player.transform.position.x, player.transform.position.y);
