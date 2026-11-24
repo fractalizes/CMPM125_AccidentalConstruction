@@ -9,6 +9,7 @@ public class BlockStats : MonoBehaviour
     [SerializeField] private TextMeshProUGUI existingText;
     [SerializeField] private TextMeshProUGUI correctText;
     [SerializeField] private TextMeshProUGUI wrongText;
+    [SerializeField] private TextMeshProUGUI accuracy;
     private int existingCount = 0;
     private int correctCount = 0;
     private int wrongCount = 0;
@@ -101,6 +102,8 @@ public class BlockStats : MonoBehaviour
         existingText.text = existingCount.ToString();
         correctText.text = correctCount.ToString();
         wrongText.text = wrongCount.ToString();
+        float accuracyPercentage = existingCount == 0 ? 0 : (float)correctCount / existingCount * 100;
+        accuracy.text = $"Accuracy: {accuracyPercentage:F0}%";
     }
 
 

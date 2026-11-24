@@ -22,9 +22,7 @@ public class BlockFall : MonoBehaviour
     }
     void Start()
     {
-        ignoreLayers = LayerMask.GetMask("Falling");
-        GetComponent<BoxCollider>().excludeLayers = LayerMask.GetMask("Ignore Raycast");
-        this.gameObject.layer = LayerMask.NameToLayer("Falling");
+        ignoreLayers = LayerMask.GetMask(new string[]{ "Falling","Player" });
         landOnLayers = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
     }
 
@@ -32,6 +30,8 @@ public class BlockFall : MonoBehaviour
     {
         if (isLocked) return;
 
+        this.gameObject.layer = LayerMask.NameToLayer("Falling"); //11/24 needs to refresh when resummoned from itempool
+        GetComponent<BoxCollider>().excludeLayers = ignoreLayers;
         float step = fallSpeed * Time.deltaTime;
         // Detect floor or other blocks below while ignoring adjacent side blocks
         // Credit: AI helped
