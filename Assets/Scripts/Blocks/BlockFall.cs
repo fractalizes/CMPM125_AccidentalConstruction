@@ -54,7 +54,7 @@ public class BlockFall : MonoBehaviour
                 transform.position.z
             );
             isLocked = true;
-            this.gameObject.layer = LayerMask.NameToLayer("Default"); // ava changed to placed 11/23
+            this.gameObject.layer = LayerMask.NameToLayer("Default");
             GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
             //Debug.Log("Updating stats");
             if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject); //BlockStats.Instance.UpdateExisting(1); replaced 11/23; using events to update instead = Branson

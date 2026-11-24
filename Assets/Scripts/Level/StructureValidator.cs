@@ -45,8 +45,8 @@ public class StructureValidator : MonoBehaviour
         targetCells.Clear();
         foreach (Transform child in currentTemplate.transform)
         {
-            child.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
-            child.GetComponent<BoxCollider>().enabled = false;
+            Vector3Int cell = Vector3Int.RoundToInt(child.position);
+            targetCells.Add(cell);
         }
         Debug.Log("Target cells this round: " + string.Join(", ", targetCells));
 
@@ -57,10 +57,8 @@ public class StructureValidator : MonoBehaviour
     {
         foreach (Transform child in obj.transform)
         {
-            child.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast"); //player ignores collisions with this layer
-            //child.gameObject.GetComponent<MeshRenderer>().enabled = false; //make invisible
-            child.GetComponent<BoxCollider>().isTrigger = true;
-            child.AddComponent<BlockTrigger>(); //add OnTrigger function
+            child.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            child.GetComponent<BoxCollider>().enabled = false;
         }
     }
     //is a block at this position in a correct spot?
