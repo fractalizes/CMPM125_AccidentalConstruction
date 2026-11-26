@@ -102,8 +102,8 @@ public class BlockStats : MonoBehaviour
         existingText.text = existingCount.ToString();
         correctText.text = correctCount.ToString();
         wrongText.text = wrongCount.ToString();
-        float accuracyPercentage = existingCount == 0 ? 0 : (float)correctCount / existingCount * 100;
-        accuracy.text = $"Accuracy: {accuracyPercentage:F0}%";
+        //float accuracyPercentage = existingCount == 0 ? 0 : (float)correctCount / existingCount * 100;
+        //accuracy.text = $"Accuracy: {accuracyPercentage:F0}%";
     }
 
 
