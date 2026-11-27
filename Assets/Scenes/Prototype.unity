@@ -3399,14 +3399,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1807208021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57ae46ee8fbcb53459a1c80273be9a36, type: 3}
+  m_Script: {fileID: 11500000, guid: 03293c93194953e4898135af69a2a53a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimerSystem
-  timerText: {fileID: 878541759}
-  barTimer: {fileID: 864956799}
-  startTime: 10
-  startColor: {r: 1, g: 1, b: 1, a: 1}
-  endColor: {r: 1, g: 0, b: 0, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::BlockCountdown
+  countText: {fileID: 878541759}
+  bar: {fileID: 864956799}
+  fullColor: {r: 1, g: 1, b: 1, a: 1}
+  emptyColor: {r: 1, g: 0, b: 0, a: 1}
+  endDelay: 1
 --- !u!1 &1807674695
 GameObject:
   m_ObjectHideFlags: 0
