@@ -1,5 +1,4 @@
 using System;
-using Unity.Burst;
 using UnityEngine;
 public static class GameEvents
 {

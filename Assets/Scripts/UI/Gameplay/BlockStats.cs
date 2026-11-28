@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class BlockStats : MonoBehaviour
@@ -42,8 +41,6 @@ public class BlockStats : MonoBehaviour
         //ava adding two lines below
         GameEvents.StructureChosen += OnStructureChosen;
         GameEvents.onRoundEnd += AddRoundToTotal;
-
-
     }
 
     private void OnDestroy()

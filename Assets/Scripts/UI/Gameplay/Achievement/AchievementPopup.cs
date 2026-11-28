@@ -14,7 +14,7 @@ public class AchievementPopup : MonoBehaviour
     [SerializeField] private RectTransform titleTransform;
     [SerializeField] private RectTransform descriptionTransform;
 
-    [Header("[== DURATION SETTINGS ==]")]
+    [Header("[== POPUP SETTINGS ==]")]
     [SerializeField] private Vector2 startPos = new Vector2(0, -250);
     [SerializeField] private Vector2 endPos = new Vector2(0, -350);
 
