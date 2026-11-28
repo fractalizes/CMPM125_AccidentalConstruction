@@ -1,9 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
+using TMPro;
 
 public class RoundOver : MonoBehaviour
 {
     [SerializeField] CameraController cameraController;
+    [Header("results")]
+    [SerializeField] private TextMeshProUGUI resultsText; // the lines correct wrong accuracy overall
+    [SerializeField] private TextMeshProUGUI gradeText; // letter grade based on accuracy
 
     private CanvasGroup roundOverGroup;
 
@@ -42,7 +47,40 @@ public class RoundOver : MonoBehaviour
         roundOverGroup.blocksRaycasts = true;
         cameraController.changeCamState(false);
         // Time.timeScale = 0f;
+        StartCoroutine(ShowResults());
     }
+
+    private IEnumerator ShowResults()
+    {
+        yield return null;
+
+        BlockStats stats = BlockStats.Instance;
+        if (stats == null) yield break;
+
+        float roundAccuracy = stats.GetRoundAccuracy();
+        float overallAccuracy = stats.GetOverallAccuracy();
+
+        if (resultsText != null)
+        {
+            resultsText.text = "Correct: " + stats.GetCorrect() + "    Wrong: " + stats.GetWrong() + "\n" +
+                "Round accuracy: " + Mathf.RoundToInt(roundAccuracy) + "%\n" + "Overall: " + Mathf.RoundToInt(overallAccuracy) + "%";
+        }
+
+        if (gradeText != null)
+        {
+            gradeText.text = GetGrade(roundAccuracy);
+        }
+    }
+
+    private string GetGrade(float accuracy)
+    {
+        if (accuracy >= 100f) return "S";
+        if (accuracy >= 80f) return "A";
+        if (accuracy >= 60f) return "B";
+        if (accuracy >= 40f) return "C";
+        return "D"; // anything under 40
+    }
+
 
     // TODO replace with next round logic!
     // simple round logic -Branson 11/21
