@@ -40,27 +40,27 @@ public class DisasterTable : ScriptableObject
                 total -= getRarity(i);
             }
         }
-        if (diceRoll <= (reference.data.common / total))
+        if (diceRoll <= (reference.data.common / total) && disasterTable[0].Count != 0)
         {
             int pick = Random.Range(0, disasterTable[0].Count);
             disasterEvent = disasterTable[0][pick].getDisaster();
         }
-        else if (diceRoll >= ((reference.data.common + reference.data.uncommon) / total))
+        else if (diceRoll <= ((reference.data.common + reference.data.uncommon) / total) && disasterTable[1].Count != 0)
         {
             int pick = Random.Range(0, disasterTable[1].Count);
             disasterEvent = disasterTable[1][pick].getDisaster();
         }
-        else if (diceRoll >= ((reference.data.common + reference.data.uncommon + reference.data.rare) / total))
+        else if (diceRoll <= ((reference.data.common + reference.data.uncommon + reference.data.rare) / total) && disasterTable[2].Count != 0)
         {
             int pick = Random.Range(0, disasterTable[2].Count);
             disasterEvent = disasterTable[2][pick].getDisaster();
         }
-        else if (diceRoll >= ((reference.data.common + reference.data.uncommon + reference.data.rare + reference.data.epic) / total))
+        else if (diceRoll <= ((reference.data.common + reference.data.uncommon + reference.data.rare + reference.data.epic) / total) && disasterTable[3].Count != 0)
         {
             int pick = Random.Range(0, disasterTable[3].Count);
             disasterEvent = disasterTable[3][pick].getDisaster();
         }
-        else if (diceRoll >= ((reference.data.common + reference.data.uncommon + reference.data.rare + reference.data.epic + reference.data.legendary) / total))
+        else if (diceRoll <= ((reference.data.common + reference.data.uncommon + reference.data.rare + reference.data.epic + reference.data.legendary) / total) && disasterTable[4].Count != 0)
         {
             int pick = Random.Range(0, disasterTable[4].Count);
             disasterEvent = disasterTable[4][pick].getDisaster();
