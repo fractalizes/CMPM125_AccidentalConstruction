@@ -5,9 +5,14 @@ using System.Collections;
 public class AchievementPopup : MonoBehaviour
 {
     [Header("[== REFERENCES ==]")]
-    [SerializeField] private CanvasGroup group;
+    [SerializeField] private CanvasGroup popupGroup;
+    [SerializeField] private CanvasGroup frameGroup;
+    [SerializeField] private CanvasGroup unlockedGroup;
     [SerializeField] private TMP_Text achievementTitle;
     [SerializeField] private TMP_Text achievementDescription;
+    [SerializeField] private RectTransform unlockedTransform;
+    [SerializeField] private RectTransform titleTransform;
+    [SerializeField] private RectTransform descriptionTransform;
 
     [Header("[== DURATION SETTINGS ==]")]
     [SerializeField] private Vector2 startPos = new Vector2(0, -250);
@@ -20,11 +25,12 @@ public class AchievementPopup : MonoBehaviour
 
     private AnimationCurve easeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-    private RectTransform rectTransform;
+    private RectTransform popupTransform;
 
     private void Awake()
     {
-        rectTransform = gameObject.GetComponent<RectTransform>();
+        popupTransform = gameObject.GetComponent<RectTransform>();
+        frameGroup.alpha = 0f;
         Hide();
     }
 
@@ -44,65 +50,98 @@ public class AchievementPopup : MonoBehaviour
     private IEnumerator PlayAnimation()
     {
         yield return StartCoroutine(SlideIn());
-        yield return StartCoroutine(Wait());
-        // TODO add animation showcasing title + description
+        yield return StartCoroutine(Wait(revealDuration));
+        yield return StartCoroutine(Reveal());
+        yield return StartCoroutine(Wait(displayDuration));
         yield return StartCoroutine(SlideOut());
     }
 
     private IEnumerator SlideIn()
     {
         Display();
-        float elapsed = 0f;
-        while (elapsed < slideInOutDuration)
+        float elapsed = 0f, duration = slideInOutDuration;
+        while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float normalizedTime = Mathf.Clamp01(elapsed / slideInOutDuration);
+            float normalizedTime = Mathf.Clamp01(elapsed / duration);
 
             // calculate new curve based on how much time remaining
-            float curveValue = easeCurve.Evaluate(normalizedTime);            
-            rectTransform.anchoredPosition = Vector2.LerpUnclamped(
+            float curveValue = easeCurve.Evaluate(normalizedTime);
+            popupTransform.anchoredPosition = Vector2.LerpUnclamped(
                 startPos,
                 endPos,
                 curveValue
             );
             yield return null;
         }
-        rectTransform.anchoredPosition = endPos;
+        popupTransform.anchoredPosition = endPos;
     }
 
-    private IEnumerator Wait()
+    private IEnumerator Wait(float duration)
     {
         float elapsed = 0f;
-        while (elapsed < revealDuration) {
+        while (elapsed < duration) {
             elapsed += Time.deltaTime;
             yield return null;
         }
+    }
+
+    private IEnumerator Reveal()
+    {
+        Vector2 unlockedOriginPos = unlockedTransform.anchoredPosition;
+        Vector2 descriptionOriginPos = descriptionTransform.anchoredPosition;
+        descriptionTransform.anchoredPosition = titleTransform.anchoredPosition;
+
+        float elapsed = 0f, duration = revealDuration;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float normalizedTime = Mathf.Clamp01(elapsed / duration);
+
+            // calculate new curve and fade value based on time remaining
+            frameGroup.alpha = normalizedTime;
+            unlockedGroup.alpha = 1 - normalizedTime;
+
+            float curveValue = easeCurve.Evaluate(normalizedTime);
+            unlockedTransform.anchoredPosition = Vector2.LerpUnclamped(
+                unlockedOriginPos,
+                titleTransform.anchoredPosition,
+                curveValue
+            );
+            descriptionTransform.anchoredPosition = Vector2.LerpUnclamped(
+                titleTransform.anchoredPosition,
+                descriptionOriginPos,
+                curveValue
+            );
+            yield return null;
+        }
+        unlockedTransform.anchoredPosition = titleTransform.anchoredPosition;
+        descriptionTransform.anchoredPosition = descriptionOriginPos;
     }
 
     private IEnumerator SlideOut()
     {
-        float elapsed = 0f;
-        while (elapsed < slideInOutDuration)
+        float elapsed = 0f, duration = slideInOutDuration;
+        while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float normalizedTime = Mathf.Clamp01(elapsed / slideInOutDuration);
+            float normalizedTime = Mathf.Clamp01(elapsed / duration);
 
-            // calculate new curve based on how much time remaining
-            float curveValue = easeCurve.Evaluate(normalizedTime);            
-            rectTransform.anchoredPosition = Vector2.LerpUnclamped(
+            float curveValue = easeCurve.Evaluate(normalizedTime);
+            popupTransform.anchoredPosition = Vector2.LerpUnclamped(
                 endPos,
                 startPos,
                 curveValue
             );
             yield return null;
         }
-        rectTransform.anchoredPosition = startPos;
+        popupTransform.anchoredPosition = startPos;
         Hide();
     }
 
     private void Display()
-        => group.alpha = 1f;
+        => popupGroup.alpha = 1f;
 
     private void Hide()
-        => group.alpha = 0f;
+        => popupGroup.alpha = 0f;
 }

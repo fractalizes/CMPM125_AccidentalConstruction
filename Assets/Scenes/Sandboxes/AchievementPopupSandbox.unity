@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 326291534}
   - component: {fileID: 326291536}
   - component: {fileID: 326291535}
+  - component: {fileID: 326291537}
   m_Layer: 0
   m_Name: AchievementUnlockedText
   m_TagString: Untagged
@@ -256,6 +257,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326291533}
   m_CullTransparentMesh: 1
+--- !u!225 &326291537
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326291533}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &428016475
 GameObject:
   m_ObjectHideFlags: 0
@@ -936,7 +949,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8568182, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1162,12 +1175,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1950e6f667ff47a44bc4c37a0063582b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AchievementPopup
-  group: {fileID: 1819536063}
+  popupGroup: {fileID: 1819536063}
+  frameGroup: {fileID: 652126422}
+  unlockedGroup: {fileID: 326291537}
   achievementTitle: {fileID: 496838151}
   achievementDescription: {fileID: 749395384}
+  unlockedTransform: {fileID: 326291534}
+  titleTransform: {fileID: 496838150}
+  descriptionTransform: {fileID: 749395383}
   startPos: {x: 0, y: 650}
   endPos: {x: 0, y: 400}
-  slideInOutDuration: 1.5
+  slideInOutDuration: 1
   revealDuration: 1
   displayDuration: 3
 --- !u!225 &1819536063
