@@ -1128,14 +1128,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1819536061
-Transform:
+--- !u!224 &1819536061
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819536060}
-  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1146,6 +1145,11 @@ Transform:
   - {fileID: 652126421}
   m_Father: {fileID: 1447831198}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819536062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1161,6 +1165,11 @@ MonoBehaviour:
   group: {fileID: 1819536063}
   achievementTitle: {fileID: 496838151}
   achievementDescription: {fileID: 749395384}
+  startPos: {x: 0, y: 650}
+  endPos: {x: 0, y: 400}
+  slideInOutDuration: 1.5
+  revealDuration: 1
+  displayDuration: 3
 --- !u!225 &1819536063
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1169,7 +1178,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819536060}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0

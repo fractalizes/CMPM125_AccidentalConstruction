@@ -12,12 +12,10 @@ public class TestAchievementPopup : MonoBehaviour
 
     private void Start()
     {
-        achievementSystem = FindFirstObjectByType<AchievementSystem>();
-        if (!achievementSystem) return;
+        if (!(achievementSystem = FindFirstObjectByType<AchievementSystem>())) return;
 
-        achievementSystem.CreateAchievementPopup(
-            title: title,
-            description: description
-        );
+        AchievementSystem.Achievement achievement
+            = new AchievementSystem.Achievement(title: title, description: description);
+        achievementSystem.CreateAchievementPopup(achievement);
     }
 }
