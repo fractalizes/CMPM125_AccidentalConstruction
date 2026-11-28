@@ -1,5 +1,4 @@
-﻿//using System;
-using System.Collections;
+﻿using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -37,7 +36,7 @@ public class BlockCountdown : MonoBehaviour
     private void OnStructureChosen(structurePattern structure)
     {
         StopAllCoroutines(); // cancel end of round wait if new round statrted
-        totalBlocks = structure.BlockCount; // same numner BlovkSpawn uses so the two always agree
+        totalBlocks = structure.BlockCount; // same numner BlockSpawn uses so the two always agree
         landedBlocks = 0;
         roundActive = true;
         RefreshUI();
