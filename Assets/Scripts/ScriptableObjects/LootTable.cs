@@ -1,9 +1,11 @@
-using NUnit.Framework;
+//using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
-using UnityEditor.Experimental.GraphView;
+
+//using UnityEditor;
+//using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -44,7 +46,7 @@ public class LootTable : ScriptableObject
         if(table != null)
             table = new WeightedItem[size];
         else
-            EditorGUILayout.HelpBox($"A table already exists for {table}", MessageType.Warning);
+            Debug.LogWarning($"table already exists for {table}");
     }
 
     public virtual GameObject dropItem() //please keep one table empty when using this
