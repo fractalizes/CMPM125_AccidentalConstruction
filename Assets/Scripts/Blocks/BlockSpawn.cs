@@ -33,6 +33,12 @@ public class BlockSpawn : MonoBehaviour
 
     private GameObject player;
     private float spawnTimer = 0f;
+    private int blocksLeftToDrop = 0;
+
+    private void Awake()
+    {
+        GameEvents.StructureChosen += SetBlocksForRound; //listen in awake not start cuz  level manager picks structure in its start AVA ADDED
+    }
 
     private void Start()
     {
@@ -52,6 +58,7 @@ public class BlockSpawn : MonoBehaviour
     private void OnDestroy()
     {
         GameEvents.onBlockDespawn -= Despawn;
+        GameEvents.StructureChosen -= SetBlocksForRound;
         //if (timerSystem != null) return;
         //GameStateManager.Instance.levelManager.onRoundEnd -= StopSpawning;
     }
@@ -84,6 +91,7 @@ public class BlockSpawn : MonoBehaviour
 
     public void TrySpawnFromPool()
     {
+        if (blocksLeftToDrop <= 0) return; // ava added! this rounds blocks are all used up so no need to spawn/drop more
         if (blockPoolCount > 0)
         {
             Transform playerPos = player.GetComponent<Transform>();
@@ -91,11 +99,18 @@ public class BlockSpawn : MonoBehaviour
             GameObject block = blockPool.Get();
             block.transform.position = spawnCoords;
             blockPoolCount--;
+            blocksLeftToDrop--;
         }
         //else
         //{
         //    isSpawning = false;
         //}
+    }
+
+    private void SetBlocksForRound(structurePattern structure)
+    {
+        blocksLeftToDrop = structure.BlockCount;
+        spawnTimer = 0f; // ava added reseting timer
     }
 
     public Vector3 CalculateCoordinate(float playerX, float playerY, float playerZ)
