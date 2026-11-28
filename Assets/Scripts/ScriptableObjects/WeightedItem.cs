@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using UnityEngine;
 
 
@@ -10,11 +9,11 @@ public class Item
 
     public enum Rarity
     {
-        COMMON,
-        UNCOMMON,
-        RARE,
-        EPIC,
-        LEGENDARY
+        Common,
+        Uncommon,
+        Rare,
+        Epic,
+        Legendary
     }
 
     public Item()
@@ -78,6 +77,23 @@ public class RareItem : Item
     public Rarity getRarity()
     {
         return rarity;
+    }
+}
+
+[Serializable]
+public class DisasterSlot : Item
+{
+    [SerializeField] private DisasterState disaster;
+
+    public DisasterSlot(GameObject item, DisasterState disaster)
+    {
+        obj = item;
+        this.disaster = disaster;
+    }
+
+    public DisasterState getDisaster()
+    {
+        return disaster;
     }
 }
 

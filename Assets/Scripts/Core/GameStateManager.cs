@@ -14,7 +14,8 @@ public class GameStateManager
     public LevelManager levelManager;
     public float intermissionTime = 10f;
     private static GameStateManager theInstance;
-    public static GameStateManager Instance { get
+    public static GameStateManager Instance
+    { get
         {
             if (theInstance == null)
                 theInstance = new GameStateManager();

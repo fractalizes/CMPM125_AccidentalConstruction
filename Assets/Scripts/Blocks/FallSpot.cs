@@ -1,7 +1,6 @@
-﻿// FallSpot.cs makes a square highlight on the ground where the block will spawn. It updates every frame based on the player'z XZ coords
-using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
-using static UnityEngine.GraphicsBuffer;
+﻿using UnityEngine;
+//using static UnityEditor.Experimental.GraphView.GraphView; ava removed
+// using static UnityEngine.GraphicsBuffer; ava removed
 
 public class FallSpot : MonoBehaviour 
 {
