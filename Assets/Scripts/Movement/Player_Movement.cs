@@ -1,7 +1,10 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
+
+public enum Player_States { Grounded, Jumping};
 public class Player_Movement : MonoBehaviour
 {
     public event Action OnMove;
@@ -22,6 +25,8 @@ public class Player_Movement : MonoBehaviour
     private const float velocityIncreaseRate = .2f;
     private const float velocityDecreaseRate = .05f;
 
+    public Player_States playerState { get; private set; }
+
     void Awake()
     {
         player = GameObject.Find("Player");
@@ -29,6 +34,7 @@ public class Player_Movement : MonoBehaviour
         MovementManager.Instance.PlayerController = this;
         spawnPosition = player.transform.position;
         GameEvents.onRoundStart += ResetPlayer;
+        GameStateManager.Instance.state = GameStateManager.GameState.Play; // 11/28 Eliah added for testing 
     }
 
     private void OnDestroy()
@@ -61,8 +67,8 @@ public class Player_Movement : MonoBehaviour
         }
            
 
-            //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
-            rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
+        //print("X Input: " + xVelocity + "          Z Input: " + zVelocity);
+        rb.linearVelocity = new Vector3(xVelocity, rb.linearVelocity.y, zVelocity);
     }
 
 
@@ -83,14 +89,20 @@ public class Player_Movement : MonoBehaviour
 
     private void Hop()
     {
-        if (jumpInput > 0f && isGrounded())
+        if (jumpInput > 0f && playerState == Player_States.Grounded)
+        {
+            playerState = Player_States.Jumping;
+            rb.constraints = RigidbodyConstraints.None;
+            rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
             rb.AddForce(Vector3.up * 6f, ForceMode.Impulse);
+            StartCoroutine(LockY());
+        }
     }
 
-    private bool isGrounded() //isGrounded solution https://discussions.unity.com/t/how-can-i-check-if-my-rigidbody-player-is-grounded/256346
-    {
-        return rb.linearVelocity.y == 0;
-    }
+    //private bool isGrounded() //isGrounded solution https://discussions.unity.com/t/how-can-i-check-if-my-rigidbody-player-is-grounded/256346
+    //{
+    //    return rb.linearVelocity.y == 0;
+    //}
 
     private void SlipperyMovement()
     {
@@ -167,4 +179,19 @@ public class Player_Movement : MonoBehaviour
     {
         return new Vector2(player.transform.position.x, player.transform.position.y);
     }
+
+    IEnumerator LockY()
+    {
+        yield return new WaitUntil(() =>playerState == Player_States.Grounded);
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezePositionY;
+    }
+
+    private void OnCollisionEnter(Collision context)
+    {
+        if (context.gameObject.tag == "Floor")
+        {
+            playerState = Player_States.Grounded;
+        }
+    }
+
 }

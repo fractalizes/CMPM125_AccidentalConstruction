@@ -34,20 +34,23 @@ public class Constrainer : MonoBehaviour
         switch (currentState)
         {
             case Constrainer_States.Chasing:
+                //GameStateManager.Instance.state = GameStateManager.GameState.Play;
                 if (!GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) return; //don't eat blocks if round over -Branson 11/23
                 if (target != null)
                 {
                     agent.SetDestination(target);
                 }
-                //else
-                //{
-                //    print("AGENT HAS NO TARGET");
-                //}
+                else
+                {
+                    print("AGENT HAS NO TARGET");
+                }
                 break;
             case Constrainer_States.Constraining:
                 constrainTimer += Time.deltaTime;
                 break;
         }
+
+         
     }
 
     IEnumerator Pull()
@@ -61,9 +64,15 @@ public class Constrainer : MonoBehaviour
     {
         if (context.gameObject.tag == "Player" && constrainTimer < constrainCooldown)
         {
-            //Instantiate(eatParticles, transform.position, Quaternion.identity);
+            
             //print("constraining");
             StartCoroutine(Pull());
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Instantiate(eatParticles, transform.position, Quaternion.identity);
+        Destroy(gameObject);
     }
 }
