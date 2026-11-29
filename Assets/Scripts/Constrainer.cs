@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-public enum Constrainer_States {Chasing, Constraining };
+public enum Constrainer_States {Chasing, Constraining , Recharging};
 public class Constrainer : MonoBehaviour
 {
 
@@ -16,29 +16,34 @@ public class Constrainer : MonoBehaviour
 
     private float constrainTimer;
     private float constrainCooldown;
+    private float rechargeTimer;
+    private float rechargeCooldown;
+
     void Awake()
     {
         agent = gameObject.GetComponent<NavMeshAgent>();
         player = GameObject.Find("Player");
         playerRB = player.GetComponent<Rigidbody>();
-        target = player.transform.position;
 
         currentState = Constrainer_States.Chasing;
         constrainTimer = 0f;
-        constrainCooldown = 1f;
+        constrainCooldown = 5f;
+
+
     }
 
     void FixedUpdate()
     {
-
+   
         switch (currentState)
         {
             case Constrainer_States.Chasing:
-                //GameStateManager.Instance.state = GameStateManager.GameState.Play;
+                target = player.transform.position;
                 if (!GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) return; //don't eat blocks if round over -Branson 11/23
                 if (target != null)
                 {
                     agent.SetDestination(target);
+                    
                 }
                 else
                 {
@@ -46,33 +51,42 @@ public class Constrainer : MonoBehaviour
                 }
                 break;
             case Constrainer_States.Constraining:
+                agent.SetDestination(transform.position);
                 constrainTimer += Time.deltaTime;
                 break;
-        }
 
+        }
          
     }
 
     IEnumerator Pull()
     {
-        //player.GetComponent<RigidBody>
-        playerRB.AddForce(transform.position - player.transform.position, ForceMode.Impulse);
-        yield return null;
+        while (constrainTimer < constrainCooldown)
+        {
+            playerRB.AddForce((transform.position - player.transform.position), ForceMode.Impulse);
+            yield return null;
+        }
+        currentState = Constrainer_States.Chasing;
+        constrainTimer = 0f;
     }
 
-    private void OnCollisionStay(Collision context)
+    private void OnCollisionEnter(Collision context)
     {
-        if (context.gameObject.tag == "Player" && constrainTimer < constrainCooldown)
+        if (context.gameObject.tag == "Player" && currentState == Constrainer_States.Chasing)
         {
             
-            //print("constraining");
+            print("constraining");
+            currentState = Constrainer_States.Constraining;
             StartCoroutine(Pull());
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Instantiate(eatParticles, transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        if (other.gameObject.tag == "Player")
+        {
+            Instantiate(eatParticles, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+        }
     }
 }

@@ -70,4 +70,14 @@ public class Enemy_Chomper : MonoBehaviour
             //print("eating block");
         }
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            Instantiate(eatParticles, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+        }
+        
+    }
 }

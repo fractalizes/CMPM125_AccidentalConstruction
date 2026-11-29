@@ -1142,63 +1142,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 360574520}
   m_CullTransparentMesh: 1
---- !u!1001 &369659902
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -10.221235
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.49999982
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10.569854
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 235880181157555237, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7760333992913490374, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
-      propertyPath: m_Name
-      value: New Chomper
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
 --- !u!1 &369961627
 GameObject:
   m_ObjectHideFlags: 0
@@ -1610,7 +1553,7 @@ GameObject:
   - component: {fileID: 480443122}
   m_Layer: 4
   m_Name: Ground
-  m_TagString: Untagged
+  m_TagString: Floor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1708,71 +1651,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &482983161
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 233188235814127875, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -16.452406
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.4999999
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.4365764
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5757044231286017084, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7827875688184946544, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_Name
-      value: Chomper
-      objectReference: {fileID: 0}
-    - target: {fileID: 7827875688184946544, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 684d80ad9b53720479a99abfd23e8208, type: 3}
 --- !u!1 &608576396
 GameObject:
   m_ObjectHideFlags: 0
@@ -3974,7 +3852,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DisasterManager
   disasterTable: {fileID: 11400000, guid: 5db8e3cf5b7d8744eb276b500a849749, type: 2}
   disasterMobs:
-  - {fileID: 7760333992913490374, guid: 169445f1dd6124c40a52a96d5487fd4b, type: 3}
+  - {fileID: 857375586586515658, guid: 1c8a8240d39e89749a3c7c81bce276be, type: 3}
 --- !u!4 &1913636702
 Transform:
   m_ObjectHideFlags: 0
@@ -4348,6 +4226,4 @@ SceneRoots:
   - {fileID: 289689368}
   - {fileID: 214845359}
   - {fileID: 369961629}
-  - {fileID: 482983161}
   - {fileID: 1183294614}
-  - {fileID: 369659902}

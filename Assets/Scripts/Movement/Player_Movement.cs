@@ -34,7 +34,7 @@ public class Player_Movement : MonoBehaviour
         MovementManager.Instance.PlayerController = this;
         spawnPosition = player.transform.position;
         GameEvents.onRoundStart += ResetPlayer;
-        GameStateManager.Instance.state = GameStateManager.GameState.Play; // 11/28 Eliah added for testing 
+        //GameStateManager.Instance.state = GameStateManager.GameState.Play; // 11/28 Eliah added for testing 
     }
 
     private void OnDestroy()
