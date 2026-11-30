@@ -4,7 +4,8 @@ public class DisasterManager : MonoBehaviour
 {
     private DisasterState disaster;
     [SerializeField] private DisasterTable disasterTable;
-    [SerializeField] public GameObject[] disasterMobs;
+    public GameObject[] disasterMobs; //{ Chomper, Constrainer }
+    public Material[] disasterMaterials; // { GridZone, Ice }
     private static DisasterManager _instance;
     public static DisasterManager Instance {  get { return _instance; } }
 
@@ -40,15 +41,20 @@ public class DisasterManager : MonoBehaviour
         disaster = disasterTable.newDisaster();
     }
 
-    //add new disasters here; if there is only 1, rarity has to be common or it'll break
+    //add new disasters here
     private void AddDisastersToTable()
     {
+        disasterTable.AddDisaster(new IceyFloor(), Item.Rarity.Common);
         disasterTable.AddDisaster(new Chompers(), Item.Rarity.Common);
+        disasterTable.AddDisaster(new ConstrainerDisaster(), Item.Rarity.Common);
+        disasterTable.AddDisaster(new ChomperAndConstrainer(), Item.Rarity.Uncommon);
+        disasterTable.AddDisaster(new FiftyChompers(), Item.Rarity.Legendary);
     }
 
-    private void SetupDisaster(bool NewStructure)
+    private void SetupDisaster(bool newDisaster)
     {
-        RollDisaster();
+        if (newDisaster)
+            RollDisaster();
         disaster.OnAwake();
         GameEvents.SummonDisaster(disaster);
     }

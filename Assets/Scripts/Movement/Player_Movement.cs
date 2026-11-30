@@ -25,6 +25,8 @@ public class Player_Movement : MonoBehaviour
     private const float velocityIncreaseRate = .2f;
     private const float velocityDecreaseRate = .05f;
 
+    private bool isSlipping = false;
+
     public Player_States playerState { get; private set; }
 
     void Awake()
@@ -57,7 +59,11 @@ public class Player_Movement : MonoBehaviour
         MatchInputToCamera(); // AVA ADDED 11/19
         if (GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) //Branson added 11/21
         {
-            SlipperyMovement();
+            if (!isSlipping)
+                BaseMovement();
+            else 
+                SlipperyMovement();
+
             Hop();
         }
         else //ava added
@@ -145,6 +151,11 @@ public class Player_Movement : MonoBehaviour
     {
         xVelocity = horizontalInput * playerMoveSpeed;
         zVelocity = verticalInput * playerMoveSpeed;
+    }
+
+    public void ChangeMovement(bool set)
+    {
+        isSlipping = set;
     }
 
     //added 11/19 to make movement relative to camera direction
