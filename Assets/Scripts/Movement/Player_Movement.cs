@@ -182,7 +182,8 @@ public class Player_Movement : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         xVelocity = 0f;
         zVelocity = 0f;
-  }
+        playerState = Player_States.Grounded;
+    }
 
 
     //probably useful for blockfalling script
@@ -199,7 +200,7 @@ public class Player_Movement : MonoBehaviour
 
     private void OnCollisionEnter(Collision context)
     {
-        if (context.gameObject.tag == "Floor")
+        if (context.gameObject.tag == "Floor" || context.gameObject.tag == "Block") // ava added so you can still jump after hopping on a block
         {
             playerState = Player_States.Grounded;
         }
