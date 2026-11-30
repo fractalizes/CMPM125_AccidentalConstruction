@@ -2,7 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-// ava - this is the script that shows a big "3, 2, 1, GO!" at the start of every round and holds the game still until GO
+// ava - this is the script that shows a big 3, 2, 1, at the start of every round and holds the game still until GO
 public class RoundIntro : MonoBehaviour
 {
     [Header("[References]")]
@@ -42,6 +42,7 @@ public class RoundIntro : MonoBehaviour
         yield return ShowWord("GO!!");
         countdownText.text = "";
         //Branson 11/29 - turn off object so it doesnt block the rest of the UI
+        // ava ^ thank u
         countdownText.gameObject.SetActive(false);
     }
 
