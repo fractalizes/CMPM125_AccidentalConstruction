@@ -31,6 +31,7 @@ public class RoundIntro : MonoBehaviour
 
     private IEnumerator PlayIntro()
     {
+        countdownText.gameObject.SetActive(true);
         GameStateManager.Instance.state = GameStateManager.GameState.Intermission;
 
         yield return ShowWord("3");
@@ -40,6 +41,8 @@ public class RoundIntro : MonoBehaviour
         GameStateManager.Instance.state = GameStateManager.GameState.Play;
         yield return ShowWord("GO!!");
         countdownText.text = "";
+        //Branson 11/29 - turn off object so it doesnt block the rest of the UI
+        countdownText.gameObject.SetActive(false);
     }
 
     private IEnumerator ShowWord(string word)
