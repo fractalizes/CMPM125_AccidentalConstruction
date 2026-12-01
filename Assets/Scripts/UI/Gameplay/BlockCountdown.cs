@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using TMPro;
 using UnityEngine;
-
+// ava created file
 //https://www.reddit.com/r/Unity3D/comments/1cq4htw/why_script_is_replaced_with_monobehaviour_script/
 public class BlockCountdown : MonoBehaviour
 {
@@ -44,6 +44,7 @@ public class BlockCountdown : MonoBehaviour
 
     private void OnBlockLanded(GameObject block)
     {
+        // i gotta comment here - ava (will do soon 11/28)
         if (!roundActive) return;
         if (!GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) return;
 

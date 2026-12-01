@@ -65,9 +65,19 @@ public class Enemy_Chomper : MonoBehaviour
     {
         if (context.gameObject.tag == "Block" && context.gameObject.GetComponent<BlockFall>().CanDestroy())
         {
-            Instantiate(eatParticles, transform.position, Quaternion.identity);
-            GameEvents.BlockDepawned(context.gameObject);
+            if(eatParticles) Instantiate(eatParticles, transform.position, Quaternion.identity);
+            if (context.gameObject.activeSelf) GameEvents.BlockDepawned(context.gameObject);
             //print("eating block");
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            Instantiate(eatParticles, transform.position, Quaternion.identity);
+            Destroy(gameObject);
+        }
+        
     }
 }

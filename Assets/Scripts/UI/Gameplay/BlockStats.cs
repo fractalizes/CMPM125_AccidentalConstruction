@@ -85,6 +85,8 @@ public class BlockStats : MonoBehaviour
 
     public void ResetStats(bool discardedBool)
     {
+        float accuracyPercentage = existingCount == 0 ? 0 : (float)correctCount / existingCount * 100;
+        GameEvents.PlayerScore(accuracyPercentage);
         RecalculateScore(); // a fresh count at round start puts every number back to the truth
     }
 
