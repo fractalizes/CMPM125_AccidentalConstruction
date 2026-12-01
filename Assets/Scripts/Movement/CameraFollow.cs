@@ -1,4 +1,5 @@
-﻿using System;
+﻿//kevin file
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class CameraController : MonoBehaviour
@@ -45,7 +46,7 @@ public class CameraController : MonoBehaviour
         transform.LookAt(player);
     }
 
-    //added 11/19 to make movement relative to camera direction
+    //added 11/19 to make movement relative to camera direction by ava
     private void ReadCameraInput()
     {
         if (Mouse.current == null) return;
