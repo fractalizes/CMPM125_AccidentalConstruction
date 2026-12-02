@@ -26,7 +26,7 @@ public class CameraController : MonoBehaviour
     public const float constrainerShakeDuration = 2.5f;
     private float shakeTimeLeft = 0f;
     private Vector3 smoothPosition; // https://www.youtube.com/watch?v=9A9yj8KnM8c
-
+    [SerializeField] ParticleSystem waveParticles;
     private void Awake()
     {
         MovementManager.Instance.CameraController = this;
@@ -96,7 +96,7 @@ public class CameraController : MonoBehaviour
     {
         BlockFall fall = block.GetComponent<BlockFall>();
         if (fall == null || !fall.CanDestroy()) return;//shake for landed blocks checker
-
+        Instantiate(waveParticles, block.transform.position, Quaternion.identity);
         shakeTimeLeft = shakeDuration;
     }
 

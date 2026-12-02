@@ -83,6 +83,9 @@
         },
         {
             "m_Id": "a102d5cf669e45f3b112dc5b1ceb999a"
+        },
+        {
+            "m_Id": "20ec99a950e3495fa55858562fda1cf1"
         }
     ],
     "m_GroupDatas": [],
@@ -338,6 +341,9 @@
         "m_Blocks": [
             {
                 "m_Id": "69026533aec94d7b8ea3f2f199ce8db8"
+            },
+            {
+                "m_Id": "20ec99a950e3495fa55858562fda1cf1"
             }
         ]
     },
@@ -518,10 +524,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -48.000003814697269,
-            "y": 264.8000183105469,
-            "width": 207.9999542236328,
-            "height": 325.6000061035156
+            "x": -88.80000305175781,
+            "y": 164.00001525878907,
+            "width": 185.6000213623047,
+            "height": 141.6000213623047
         }
     },
     "m_Slots": [
@@ -540,7 +546,7 @@
     ],
     "synonyms": [],
     "m_Precision": 0,
-    "m_PreviewExpanded": true,
+    "m_PreviewExpanded": false,
     "m_DismissedVersion": 0,
     "m_PreviewMode": 0,
     "m_CustomColors": {
@@ -629,6 +635,40 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
+    "m_ObjectId": "20ec99a950e3495fa55858562fda1cf1",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "SurfaceDescription.Smoothness",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.0,
+            "height": 0.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "d5299ca502014f3fa20918f893a62b32"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_SerializedDescriptor": "SurfaceDescription.Smoothness"
 }
 
 {
@@ -865,8 +905,8 @@
     "m_ShaderOutputName": "OutMinMax",
     "m_StageCapability": 3,
     "m_Value": {
-        "x": 0.0,
-        "y": 1.0
+        "x": 1.0,
+        "y": 0.0
     },
     "m_DefaultValue": {
         "x": 0.0,
@@ -963,10 +1003,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 144.70889282226563,
-            "y": 653.1453857421875,
-            "width": 0.0,
-            "height": 0.0
+            "x": 72.0,
+            "y": 356.800048828125,
+            "width": 104.80006408691406,
+            "height": 33.600006103515628
         }
     },
     "m_Slots": [
@@ -1666,10 +1706,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 251.99998474121095,
-            "y": 314.3999938964844,
-            "width": 125.59996032714844,
-            "height": 117.60000610351563
+            "x": 191.20001220703126,
+            "y": 160.80003356933595,
+            "width": 130.39999389648438,
+            "height": 117.60002136230469
         }
     },
     "m_Slots": [
@@ -1727,7 +1767,7 @@
         "down"
     ],
     "m_Precision": 0,
-    "m_PreviewExpanded": true,
+    "m_PreviewExpanded": false,
     "m_DismissedVersion": 0,
     "m_PreviewMode": 0,
     "m_CustomColors": {
@@ -1765,10 +1805,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -848.7999877929688,
-            "y": -127.19996643066406,
-            "width": 185.5999755859375,
-            "height": 141.5999755859375
+            "x": -732.7999877929688,
+            "y": -140.80001831054688,
+            "width": 185.59991455078126,
+            "height": 141.60000610351563
         }
     },
     "m_Slots": [
@@ -1913,6 +1953,22 @@
         "w": 0.0
     },
     "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "d5299ca502014f3fa20918f893a62b32",
+    "m_Id": 0,
+    "m_DisplayName": "Smoothness",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Smoothness",
+    "m_StageCapability": 2,
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.5,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -2182,7 +2238,7 @@
     "m_RenderFace": 2,
     "m_AlphaClip": false,
     "m_CastShadows": true,
-    "m_ReceiveShadows": true,
+    "m_ReceiveShadows": false,
     "m_DisableTint": false,
     "m_Sort3DAs2DCompatible": false,
     "m_AdditionalMotionVectorMode": 0,
