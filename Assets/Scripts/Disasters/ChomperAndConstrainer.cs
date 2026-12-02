@@ -10,13 +10,13 @@ public class ChomperAndConstrainer : EnemySpawnRoutines, DisasterState
     public void OnAwake()
     {
         GameEvents.OnMobKilled += SpawnNew;
-        GameObject chmper = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[0]) as GameObject;
-        chmper.transform.position = new Vector3(-10.2f, 0.5f, -10.6f);
-        chmper.name = "Chomper";
+        chomper = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[0]) as GameObject;
+        chomper.transform.position = new Vector3(-10.2f, 0.5f, -10.6f);
+        chomper.name = "Chomper";
 
-        GameObject hugger = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[1]) as GameObject;
-        hugger.transform.position = new Vector3(4f, 0.5f, -10.6f);
-        hugger.name = "Constrainer";
+        constrainer = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[1]) as GameObject;
+        constrainer.transform.position = new Vector3(4f, 0.5f, -10.6f);
+        constrainer.name = "Constrainer";
     }
 
     public void UpdateDisaster()
