@@ -81,22 +81,14 @@ public class RoundOver : MonoBehaviour
         return "D"; // anything under 40
     }
 
-
-    // TODO replace with next round logic!
-    // simple round logic -Branson 11/21
     public void NextRound()
-        //=> SceneManager.LoadSceneAsync("Prototype");
-        {
-            //Debug.Log("testing!");
-            GameEvents.StartRound(true);
-    }
+        => GameEvents.StartRound(true);
 
     public void RestartRound()
-        //=> SceneManager.LoadSceneAsync("Prototype");
-        {
-            //Debug.Log("testing!!!!");
-            GameEvents.StartRound(false);
-        }
+        => GameEvents.StartRound(false);
+    
+    public void MainMenu()
+        => SceneManager.LoadScene("MainMenu");
 
     public void QuitGame()
         => Application.Quit();
