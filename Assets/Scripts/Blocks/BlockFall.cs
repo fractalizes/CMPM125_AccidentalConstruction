@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class BlockFall : MonoBehaviour
 {
+    SFXManager sfxManager;
     //public BlockStats blockStats;
     public float fallSpeed = 3f;
     private bool isLocked = false;
@@ -54,6 +55,7 @@ public class BlockFall : MonoBehaviour
                 transform.position.z
             );
             isLocked = true;
+            SFXManager.Instance.PlayBlockLand();
             this.gameObject.layer = LayerMask.NameToLayer("Default");
             GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
             //Debug.Log("Updating stats");

@@ -13,6 +13,7 @@
 
 using UnityEngine;
 using UnityEngine.Pool;
+using UnityEngine.VFX;
 
 public class BlockSpawn : MonoBehaviour
 {
@@ -34,6 +35,7 @@ public class BlockSpawn : MonoBehaviour
     private GameObject player;
     private float spawnTimer = 0f;
     private int blocksLeftToDrop = 0;
+    SFXManager sfxManager;
 
     private void Awake()
     {
@@ -133,7 +135,7 @@ public class BlockSpawn : MonoBehaviour
         BlockFall blockFallSpeed = newBlock.AddComponent<BlockFall>();
         blockFallSpeed.fallSpeed = fallSpeed;
         newBlock.SetActive(false);
-
+        SFXManager.Instance.PlaySpawn(); 
         return newBlock;
     }
     //pool functions

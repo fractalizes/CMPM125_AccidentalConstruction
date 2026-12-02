@@ -55,7 +55,7 @@ public class BlockCountdown : MonoBehaviour
 
         // Kevin. for music countdown
         int blocksLeft = totalBlocks - landedBlocks;
-        if (blocksLeft <= 1 && !countdownPlayed && roundActive)
+        if (blocksLeft == 1 && !countdownPlayed && roundActive)
         {
             MusicManager.Instance.PlayCountdown();
             countdownPlayed = true;

@@ -29,18 +29,23 @@ public class SFXManager : MonoBehaviour
         audioSource.PlayOneShot(clip);
     }
 
-    public void PlayBlockLand()
+    public void PlayBlockLand() // block land. Called from BlockFall
     {
         PlaySFX(land);
     }
 
-    public void PlayCrush()
+    public void PlaySpawn() // block spawn. called from BlockSpawn
+    {
+        PlaySFX(spawn);
+    }
+
+    public void PlayCrush() // block or enemy destroyed. called from Enemy_Chomper
     {
         PlaySFX(crush);
         PlaySFX(destroy1);
     }
 
-    public void PlayClang() // enemy die
+    public void PlayClang() // unused
     {
         PlaySFX(clang);
     }
