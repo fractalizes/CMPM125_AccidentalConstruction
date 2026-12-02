@@ -23,6 +23,7 @@ public class CameraController : MonoBehaviour
     [Header("juice shake")]
     public float shakeStrength = 0.18f; // how far the camera moves (world units)
     public float shakeDuration = 0.16f; // how long the shake lasts
+    public const float constrainerShakeDuration = 2.5f;
     private float shakeTimeLeft = 0f;
     private Vector3 smoothPosition; // https://www.youtube.com/watch?v=9A9yj8KnM8c
 
@@ -97,6 +98,11 @@ public class CameraController : MonoBehaviour
         if (fall == null || !fall.CanDestroy()) return;//shake for landed blocks checker
 
         shakeTimeLeft = shakeDuration;
+    }
+
+    public void ConstrainerShake()
+    {
+        shakeTimeLeft = constrainerShakeDuration;
     }
     public void changeCamState()
     {

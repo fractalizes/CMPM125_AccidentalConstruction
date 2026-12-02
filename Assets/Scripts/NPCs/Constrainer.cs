@@ -18,6 +18,8 @@ public class Constrainer : MonoBehaviour
     private float constrainCooldown;
     private float rechargeTimer;
     private float rechargeCooldown;
+    private Vector3[] farLocations = { new Vector3(-8f, 1.5f, 5f), new Vector3(-8f, 1.5f, -5f), new Vector3(2f, 1.5f, 5f), new Vector3(2f, 1.5f, -5f) };
+    private CameraController cameraFollowScript;
 
     void Awake()
     {
@@ -27,8 +29,8 @@ public class Constrainer : MonoBehaviour
 
         currentState = Constrainer_States.Chasing;
         constrainTimer = 0f;
-        constrainCooldown = 5f;
-
+        constrainCooldown = 2.5f;
+        cameraFollowScript = Camera.main.GetComponent<CameraController>();
 
     }
 
@@ -49,9 +51,20 @@ public class Constrainer : MonoBehaviour
                 {
                     print("AGENT HAS NO TARGET");
                 }
+                transform.rotation.SetLookRotation(target);
                 break;
             case Constrainer_States.Constraining:
-                agent.SetDestination(transform.position);
+                target = farLocations[Random.Range(0, 4)];
+                if (target != null)
+                {
+                    agent.SetDestination(target);
+
+                }
+                else
+                {
+                    print("AGENT HAS NO TARGET");
+                }
+                transform.rotation.SetLookRotation(target);
                 constrainTimer += Time.deltaTime;
                 break;
 
@@ -61,6 +74,7 @@ public class Constrainer : MonoBehaviour
 
     IEnumerator Pull()
     {
+        cameraFollowScript.ConstrainerShake();
         while (constrainTimer < constrainCooldown)
         {
             playerRB.AddForce((transform.position - player.transform.position), ForceMode.Impulse);
