@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEditor;
+//using UnityEditor;
 using UnityEngine.AI;
 using System.Collections;
 
@@ -10,7 +10,7 @@ public class Chompers : EnemySpawnRoutines, DisasterState
     public void OnAwake()
     {
         GameEvents.OnMobKilled += SpawnNew;
-        chomper = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[0]) as GameObject;
+        chomper = Object.Instantiate(DisasterManager.Instance.disasterMobs[0]); // build safe
         chomper.transform.position = new Vector3(-10.2f, 0.5f, -10.6f);
         chomper.name = "Chomper";
     }

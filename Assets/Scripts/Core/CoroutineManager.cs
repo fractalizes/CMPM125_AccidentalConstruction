@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
+//using UnityEditor;
 using UnityEngine;
 
 //allow to use coroutine with regular C# scripts
@@ -51,7 +51,8 @@ public class CoroutineManager : MonoBehaviour
 
     public GameObject Spawn(GameObject prefab, Vector3 position)
     {
-        GameObject spawnedObj = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
+                GameObject spawnedObj = Instantiate(prefab); // (build-safe)
+        spawnedObj.name = prefab.name;
         spawnedObj.transform.position = position;
 
         return spawnedObj;

@@ -1,5 +1,5 @@
 using System.Collections;
-using UnityEditor;
+//using UnityEditor;
 using UnityEngine;
 
 public class ConstrainerDisaster : EnemySpawnRoutines, DisasterState
@@ -9,7 +9,7 @@ public class ConstrainerDisaster : EnemySpawnRoutines, DisasterState
     public void OnAwake()
     {
         GameEvents.OnMobKilled += SpawnNew;
-        constrainer = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[1]) as GameObject;
+        constrainer = Object.Instantiate(DisasterManager.Instance.disasterMobs[1]);// build safe
         constrainer.transform.position = new Vector3(-10.2f, 0.5f, -10.6f);
         constrainer.name = "Constrainer";
     }
