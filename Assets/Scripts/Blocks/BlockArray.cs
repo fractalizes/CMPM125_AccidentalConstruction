@@ -26,7 +26,7 @@ public class BlockArray
     {
         for(int i = list.Count-1; i >= 0; i--)
         {
-            GameEvents.BlockDepawned(list.ElementAt(i));
+            GameEvents.BlockDespawned(list.ElementAt(i));
         }
     }
 

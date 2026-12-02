@@ -13,6 +13,7 @@ public class LevelManager : MonoBehaviour
 
     void Awake()
     {
+        GameStateManager.Instance.levelManager = this;
         GameEvents.StructureChosen += ShowStructure;
         GameEvents.onRoundStart += StartRound;
         GameEvents.onRoundEnd += EndRound;
@@ -93,5 +94,14 @@ public class LevelManager : MonoBehaviour
             spawnParent = transform; }
         currentDisplay = Instantiate(structure.prefab, spawnParent.position, spawnParent.rotation, spawnParent); // this line is to spawn the prefab
         
+    }
+
+    public string[] ListStructures()
+    {
+        string[] structList = new string[possibleStructures.Length];
+        for (int i = 0; i < possibleStructures.Length; i++)
+            structList[i] = possibleStructures[i].name;
+
+        return structList;
     }
 }

@@ -154,7 +154,7 @@ public class BlockSpawn : MonoBehaviour
     {
         block.SetActive(false);
         blockPoolCount++;
-        //GameEvents.BlockDepawned(block); //triggered by Enemy_Chomper so this is redundant
+        //GameEvents.BlockDespawned(block); //triggered by Enemy_Chomper so this is redundant
     }
     private void Despawn(GameObject block)
     {

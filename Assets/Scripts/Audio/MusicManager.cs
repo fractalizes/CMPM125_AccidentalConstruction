@@ -42,7 +42,7 @@ public class MusicManager : MonoBehaviour
         if (audioSource.clip == clip && audioSource.isPlaying)return;
 
         audioSource.clip = clip;
-        audioSource.loop = true;
+        audioSource.loop = false;
         audioSource.Play();
     }
 

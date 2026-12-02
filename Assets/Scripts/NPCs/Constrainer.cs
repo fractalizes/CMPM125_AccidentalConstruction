@@ -74,10 +74,11 @@ public class Constrainer : MonoBehaviour
 
     IEnumerator Pull()
     {
+        cameraFollowScript.shakeStrength = 0.15f;
         cameraFollowScript.ConstrainerShake();
         while (constrainTimer < constrainCooldown)
         {
-            playerRB.AddForce((transform.position - player.transform.position), ForceMode.Impulse);
+            playerRB.AddForce((transform.position - player.transform.position)*2, ForceMode.Impulse);
             yield return null;
         }
         currentState = Constrainer_States.Chasing;

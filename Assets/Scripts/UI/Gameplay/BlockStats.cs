@@ -1,5 +1,6 @@
-﻿using UnityEngine;
-using TMPro;
+﻿using TMPro;
+using UnityEngine;
+using static Unity.Collections.AllocatorManager;
 
 public class BlockStats : MonoBehaviour
 {
@@ -62,35 +63,50 @@ public class BlockStats : MonoBehaviour
         existingText.text = existingCount.ToString();
     }
 
-    private void addPoint(GameObject throwaway)
+    private void addPoint(GameObject block)
     {
-        RecalculateScore();
+        existingCount++;
+        existingText.text = existingCount.ToString();
+        if (validator.IsCorrectCell(block.transform.position))
+            GameEvents.CorrectScore(1);
+        else
+            GameEvents.IncorrectScore(1);
+        //RecalculateScore();
     }
-    private void removePoint(GameObject throwaway)
+    private void removePoint(GameObject block)
     {
-        RecalculateScore();
+        existingCount--;
+        existingText.text = existingCount.ToString();
+        if (validator.IsCorrectCell(block.transform.position))
+            GameEvents.CorrectScore(-1);
+        else
+            GameEvents.IncorrectScore(-1);
+        //RecalculateScore();
     }
 
     public void UpdateCorrect(int changeVal)
     {
         correctCount += changeVal;
         correctText.text = correctCount.ToString();
+        accuracy.text = "Accuracy: " + Mathf.RoundToInt(GetRoundAccuracy()) + "%";
     }
 
     public void UpdateWrong(int changeVal)
     {
         wrongCount += changeVal;
         wrongText.text = wrongCount.ToString();
+        accuracy.text = "Accuracy: " + Mathf.RoundToInt(GetRoundAccuracy()) + "%";
     }
 
     public void ResetStats(bool discardedBool)
     {
-        float accuracyPercentage = existingCount == 0 ? 0 : (float)correctCount / existingCount * 100;
+        // Branson 11/2 updated to use targetCount
+        float accuracyPercentage = existingCount == 0 ? 0 : (float)correctCount / targetCount * 100;
         GameEvents.PlayerScore(accuracyPercentage);
         RecalculateScore(); // a fresh count at round start puts every number back to the truth
     }
 
-
+    // Branson 12/2 - Refactored to use the original events to keep score and enable achievement tracking
     private void RecalculateScore()
     {
         int landed = 0;
@@ -105,7 +121,6 @@ public class BlockStats : MonoBehaviour
             landed++;
             if (validator != null && validator.IsCorrectCell(block.transform.position))
             {
-                GameEvents.CorrectBlockLanded();
                 correct++;
             }
         }
