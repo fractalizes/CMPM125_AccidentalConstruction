@@ -26,6 +26,7 @@ public class Player_Movement : MonoBehaviour
     private const float velocityDecreaseRate = .05f;
 
     private bool isSlipping = false;
+    private CapsuleCollider body; //ava added working on bug fix where ya boi flies lamo
 
     public Player_States playerState { get; private set; }
 
@@ -63,7 +64,7 @@ public class Player_Movement : MonoBehaviour
                 BaseMovement();
             else 
                 SlipperyMovement();
-
+        CheckForGround(); // ava added calling the func to fix flying around bug
             Hop();
         }
         else //ava added if not in play state reset velocity to 0 so no more sliding 
@@ -110,6 +111,8 @@ public class Player_Movement : MonoBehaviour
     //    return rb.linearVelocity.y == 0;
     //}
 
+
+//elijah
     private void SlipperyMovement()
     {
         if (horizontalInput != 0f)
@@ -167,7 +170,7 @@ public class Player_Movement : MonoBehaviour
             verticalInput = rawInput.y;
             return; }
 
-        float cameraAngle = Camera.main.transform.eulerAngles.y; // which way the camera faces left/right, 0-360 degrees
+        float cameraAngle = Camera.main.transform.eulerAngles.y; // which way the camera faces left right  0 tuh 360 degrees
         Vector3 inputDirection = new Vector3(rawInput.x, 0f, rawInput.y);
         Vector3 turnedDirection = Quaternion.Euler(0f, cameraAngle, 0f) * inputDirection;
         horizontalInput = turnedDirection.x;
@@ -182,8 +185,7 @@ public class Player_Movement : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         xVelocity = 0f;
         zVelocity = 0f;
-        playerState = Player_States.Grounded;
-    }
+        playerState = Player_States.Grounded; }
 
 
     //probably useful for blockfalling script
@@ -191,6 +193,37 @@ public class Player_Movement : MonoBehaviour
     {
         return new Vector2(player.transform.position.x, player.transform.position.y);
     }
+
+// ava adding to fix bug... using spherecast because the middle of player would say no ground
+// righttt as center passes enge of block even if ur toes r on the block so we ball
+// https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/spherecast
+// found out about this from google ai overview through questions about how to make the player not just fall when center goes over
+// can be taxxing on cpu...... but only fix i found for now
+
+    private void CheckForGround()
+    {
+        if (playerState != Player_States.Grounded) return;
+
+        if (body == null) body = player.GetComponent<CapsuleCollider>(); // find player
+        if (body == null) return; // no capsule safety moment
+
+        int groundMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player", "Falling", "Enemy"); // everything EXCEPT the player, falling blocks and bad bois
+
+        float radius = body.bounds.extents.x * 0.9f; // a ball slightly more bella hadid than the player
+        Vector3 start = body.bounds.center; // center - not using raycast cuz we would fall too early...
+        float distance = body.bounds.extents.y - radius + 0.15f;
+
+        bool hasGround = Physics.SphereCast(start, radius, Vector3.down, out RaycastHit hit, distance, groundMask, QueryTriggerInteraction.Ignore); // hit smthg?
+
+        if (!hasGround) //we off edge
+        {
+            playerState = Player_States.Jumping;
+            rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            StartCoroutine(LockY());
+        }
+    }
+
+
 
     IEnumerator LockY()
     {
