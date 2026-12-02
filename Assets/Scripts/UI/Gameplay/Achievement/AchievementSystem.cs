@@ -27,60 +27,25 @@ public class AchievementSystem : MonoBehaviour
     [SerializeField] private Transform canvasTransform;
 
     [Header("[== SYSTEM REFERENCES ==]")]
-    [SerializeField] private BlockStats blockStats;
     [SerializeField] private StructureValidator validator;
 
     private List<Achievement> achievements = new();
+    private AchievementFactory initializer;
     private bool containsAchievement(string title)
         => achievements.Any(a => a.title == title);
 
     private void Awake()
     {
-        GameEvents.onCorrectBlockLanded += FirstCorrectBlock;
-        GameEvents.OnMobKilled += FirstEnemyStomp;
-        GameEvents.onRoundEnd += PerfectScore;
-        GameEvents.onRoundEnd -= ZeroScore;
+        initializer = new AchievementFactory(this);
+        initializer.SubscribeAll();
     }
 
     private void OnDestroy()
     {
-        GameEvents.onCorrectBlockLanded -= FirstCorrectBlock;
-        GameEvents.OnMobKilled -= FirstEnemyStomp;
-        GameEvents.onRoundEnd -= PerfectScore;
-        GameEvents.onRoundEnd -= ZeroScore;
+        initializer.UnsubscribeAll();
     }
 
-    private void FirstCorrectBlock()
-        => AddAchievement(
-            title: "First Steps!",
-            description: "You landed your first correct block!"
-        );
-
-    private void FirstEnemyStomp(string _)
-        => AddAchievement(
-            title: "Goomba Stomp",
-            description: "STOMP STOMP STOMP!!"
-        );
-
-    private void PerfectScore()
-    {
-        if (blockStats.GetOverallAccuracy() != 100f) return;
-        AddAchievement(
-            title: "Perfect!",
-            description: "Sick moves you got there!"
-        );
-    }
-
-    private void ZeroScore()
-    {
-        if (blockStats.GetOverallAccuracy() != 0) return;
-        AddAchievement(
-            title: "Pure Garbage",
-            description: "Wow, that is IMPRESSIVELY bad..."
-        );
-    }
-
-    private void AddAchievement(string title, string description)
+    public void AddAchievement(string title, string description)
     {
         // if player already has achievement, return
         // we are not a charity! do not give duplicate achievements!

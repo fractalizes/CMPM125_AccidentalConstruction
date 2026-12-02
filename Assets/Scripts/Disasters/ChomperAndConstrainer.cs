@@ -38,10 +38,10 @@ public class ChomperAndConstrainer : EnemySpawnRoutines, DisasterState
         switch(name)
         {
             case "Chomper":
-                CoroutineManager.Instance.Spawn(DisasterManager.Instance.disasterMobs[0], new Vector3(-10.2f, 0.5f, -10.6f));
+                chomper = CoroutineManager.Instance.Spawn(DisasterManager.Instance.disasterMobs[0], new Vector3(-10.2f, 0.5f, -10.6f));
                 break;
             case "Constrainer":
-                CoroutineManager.Instance.Spawn(DisasterManager.Instance.disasterMobs[1], new Vector3(4f, 0.5f, -10.6f));
+                constrainer = CoroutineManager.Instance.Spawn(DisasterManager.Instance.disasterMobs[1], new Vector3(4f, 0.5f, -10.6f));
                 break;
             default:
                 break;

@@ -69,7 +69,7 @@ public class Enemy_Chomper : MonoBehaviour
         if (context.gameObject.tag == "Block" &&  !chomperAnimator.GetBool("hitting"))
         {
             chomperAnimator.SetBool("hitting", true);
-            if (context.gameObject.activeSelf) StartCoroutine(DestroyBlock(context.gameObject)); 
+            StartCoroutine(DestroyBlock(context.gameObject)); 
      
             //print("eating block");
             SFXManager.Instance.PlayCrush();
@@ -91,7 +91,7 @@ public class Enemy_Chomper : MonoBehaviour
     IEnumerator DestroyBlock(GameObject block)
     {
         yield return new WaitForSeconds(0.7f);
-        GameEvents.BlockDepawned(block);
+        if (block.activeSelf) GameEvents.BlockDespawned(block);
         if (eatParticles) Instantiate(eatParticles, transform.position, Quaternion.identity);
         chomperAnimator.SetBool("hitting", false);
     }

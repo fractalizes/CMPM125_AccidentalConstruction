@@ -29,6 +29,6 @@ public class ConstrainerDisaster : EnemySpawnRoutines, DisasterState
     protected override IEnumerator ISpawnNew(string name)
     {
         yield return new WaitForSeconds(10f);
-        CoroutineManager.Instance.Spawn(DisasterManager.Instance.disasterMobs[1], new Vector3(-10.2f, 0.5f, -10.6f));
+        constrainer = CoroutineManager.Instance.Spawn(DisasterManager.Instance.disasterMobs[1], new Vector3(-10.2f, 0.5f, -10.6f));
     }
 }
