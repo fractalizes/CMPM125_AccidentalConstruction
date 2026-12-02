@@ -1,6 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
-using System.Collections;
+using static Unity.Collections.AllocatorManager;
 
 public enum Chomper_States {NeedBlock, EatingBlock };
 public class Enemy_Chomper : MonoBehaviour
@@ -11,11 +12,13 @@ public class Enemy_Chomper : MonoBehaviour
     //private GameObject[] blocks;
     private Chomper_States currentState;
     [SerializeField] private ParticleSystem eatParticles;
+
+    private Animator chomperAnimator;
     void Awake()
     {
         agent = gameObject.GetComponent<NavMeshAgent>();
         //player = GameObject.Find("Player");
-        
+        chomperAnimator = gameObject.GetComponent<Animator>();
         currentState = Chomper_States.NeedBlock;
 }
 
@@ -44,14 +47,13 @@ public class Enemy_Chomper : MonoBehaviour
     private GameObject GetClosestBlock()
     {
         return BlockStats.Instance.blockArray.FindClosest(transform.position);
-        //blocks = GameObject.FindGameObjectsWithTag("Block");
         //float distToBlock;
         //GameObject closestBlock = null;
         //float closestDist = 100f;
-        //foreach (GameObject block in blocks)
+        //foreach (GameObject block in GameObject.FindGameObjectsWithTag("Block"))
         //{
         //    distToBlock = Vector3.Distance(transform.position, block.transform.position);
-        //    if ( distToBlock < closestDist)
+        //    if (distToBlock < closestDist)
         //    {
         //        closestDist = distToBlock;
         //        closestBlock = block;
@@ -64,10 +66,11 @@ public class Enemy_Chomper : MonoBehaviour
 
     private void OnCollisionStay(Collision context)
     {
-        if (context.gameObject.tag == "Block" && context.gameObject.GetComponent<BlockFall>().CanDestroy())
+        if (context.gameObject.tag == "Block" &&  !chomperAnimator.GetBool("hitting"))
         {
-            if(eatParticles) Instantiate(eatParticles, transform.position, Quaternion.identity);
-            if (context.gameObject.activeSelf) GameEvents.BlockDepawned(context.gameObject);
+            chomperAnimator.SetBool("hitting", true);
+            if (context.gameObject.activeSelf) StartCoroutine(DestroyBlock(context.gameObject)); 
+     
             //print("eating block");
             SFXManager.Instance.PlayCrush();
         }
@@ -83,5 +86,13 @@ public class Enemy_Chomper : MonoBehaviour
             Destroy(gameObject);
         }
         
+    }
+
+    IEnumerator DestroyBlock(GameObject block)
+    {
+        yield return new WaitForSeconds(0.7f);
+        GameEvents.BlockDepawned(block);
+        if (eatParticles) Instantiate(eatParticles, transform.position, Quaternion.identity);
+        chomperAnimator.SetBool("hitting", false);
     }
 }
