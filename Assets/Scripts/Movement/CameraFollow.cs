@@ -46,29 +46,29 @@ public class CameraController : MonoBehaviour
         transform.LookAt(player);
     }
 
-    //added 11/19 to make movement relative to camera direction by ava
+    // Ava added lines 50 - 72 - 11/19 to make movement relative to camera direction :D
     private void ReadCameraInput()
     {
         if (Mouse.current == null) return;
          //right mouse click to orbit
         if (Mouse.current.rightButton.isPressed)
         {
-            float mouseSideways = Mouse.current.delta.ReadValue().x;
-            yaw = yaw + mouseSideways * mouseRotateSpeed;
+            float mouseSideways = Mouse.current.delta.ReadValue().x; // camera rotation based on mouse movement
+            yaw = yaw + mouseSideways * mouseRotateSpeed; // yaw is y axis rotation
         } 
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.qKey.isPressed) yaw = yaw - keyRotateSpeed * Time.deltaTime;
-            if (Keyboard.current.eKey.isPressed) yaw = yaw + keyRotateSpeed * Time.deltaTime;
+            if (Keyboard.current.qKey.isPressed) yaw = yaw - keyRotateSpeed * Time.deltaTime; // when q is pressed we rotate left
+            if (Keyboard.current.eKey.isPressed) yaw = yaw + keyRotateSpeed * Time.deltaTime; // when e is pressed we rotate right
             
         }
 
-        // a - scroll wheel zooms
-        float scroll = Mouse.current.scroll.ReadValue().y;
-        if (scroll > 0f) zoom = zoom - zoomStep;
+        // ava - scroll wheel zooms
+        float scroll = Mouse.current.scroll.ReadValue().y; // scroll wheel
+        if (scroll > 0f) zoom = zoom - zoomStep; // if scroll up zomm in and down is up
         if (scroll < 0f) zoom = zoom + zoomStep;
-        zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+        zoom = Mathf.Clamp(zoom, minZoom, maxZoom); //clamp is to not go too far in or too far out
  }
 
     public void changeCamState()

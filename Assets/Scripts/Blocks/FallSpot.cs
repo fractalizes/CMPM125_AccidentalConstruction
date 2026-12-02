@@ -1,7 +1,7 @@
 ﻿//kevin file
 using UnityEngine;
-//using static UnityEditor.Experimental.GraphView.GraphView; ava removed
-// using static UnityEngine.GraphicsBuffer; ava removed
+//using static UnityEditor.Experimental.GraphView.GraphView; ava removed cuz it was breaking stuff
+// using static UnityEngine.GraphicsBuffer; ava removed cuz breaking stuff
 
 public class FallSpot : MonoBehaviour 
 {

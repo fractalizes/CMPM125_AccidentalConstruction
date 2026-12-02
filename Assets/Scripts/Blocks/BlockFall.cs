@@ -43,7 +43,7 @@ public class BlockFall : MonoBehaviour
             Quaternion.identity,
             step + 0.05f,
             landOnLayers,
-            QueryTriggerInteraction.Ignore))//)) //ava added last two lines here
+            QueryTriggerInteraction.Ignore))//)) //ava added last two lines here to fix  bug
         {
             //ignore player
             if ((ignoreLayers & (1 << hit.collider.gameObject.layer)) != 0) return; // Branson: layermask help https://discussions.unity.com/t/checking-if-a-layer-is-in-a-layer-mask/860331/3
@@ -58,7 +58,7 @@ public class BlockFall : MonoBehaviour
             GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
             //Debug.Log("Updating stats");
             if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject); //BlockStats.Instance.UpdateExisting(1); replaced 11/23; using events to update instead = Branson
-            /* TODO
+            /*
              * if placement == correctSpot
              *  then blockStats.UpdateCorrect(1)
              * else
