@@ -46,7 +46,7 @@ public class RoundOver : MonoBehaviour
         roundOverGroup.interactable = true;
         roundOverGroup.blocksRaycasts = true;
         cameraController.changeCamState(false);
-        // Time.timeScale = 0f;
+        Time.timeScale = 0f;
         StartCoroutine(ShowResults());
     }
 
