@@ -5397,9 +5397,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AchievementSystem
   achievementPrefab: {fileID: 1233781401}
-  canvasTransform: {fileID: 0}
-  blockStats: {fileID: 0}
-  validator: {fileID: 0}
+  canvasTransform: {fileID: 693489709}
+  blockStats: {fileID: 131767934}
+  validator: {fileID: 234082274}
 --- !u!4 &2068782918
 Transform:
   m_ObjectHideFlags: 0
