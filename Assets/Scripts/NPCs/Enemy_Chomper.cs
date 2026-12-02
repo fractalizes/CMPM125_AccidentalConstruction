@@ -79,6 +79,7 @@ public class Enemy_Chomper : MonoBehaviour
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
             SFXManager.Instance.PlayCrush();
+            GameEvents.KilledMob(gameObject.name);
             Destroy(gameObject);
         }
         
