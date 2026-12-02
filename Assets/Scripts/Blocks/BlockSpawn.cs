@@ -99,6 +99,7 @@ public class BlockSpawn : MonoBehaviour
             Vector3 spawnCoords = CalculateCoordinate(playerPos.position.x, playerPos.position.y, playerPos.position.z);
             GameObject block = blockPool.Get();
             currentBlock = block.GetComponent<BlockFall>(); // ava added to remember which block falling
+            if (SFXManager.Instance != null) SFXManager.Instance.PlaySpawn();
             block.transform.position = spawnCoords;
             blockPoolCount--;
             blocksLeftToDrop--;

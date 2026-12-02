@@ -6,6 +6,7 @@ public enum Chomper_States {NeedBlock, EatingBlock };
 public class Enemy_Chomper : MonoBehaviour
 {
     private NavMeshAgent agent;
+    SFXManager sfxManager;
     //private GameObject player;
     //private GameObject[] blocks;
     private Chomper_States currentState;
@@ -68,6 +69,7 @@ public class Enemy_Chomper : MonoBehaviour
             if(eatParticles) Instantiate(eatParticles, transform.position, Quaternion.identity);
             if (context.gameObject.activeSelf) GameEvents.BlockDepawned(context.gameObject);
             //print("eating block");
+            SFXManager.Instance.PlayCrush();
         }
     }
 
@@ -76,6 +78,8 @@ public class Enemy_Chomper : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
+            SFXManager.Instance.PlayCrush();
+            GameEvents.KilledMob(gameObject.name);
             Destroy(gameObject);
         }
         

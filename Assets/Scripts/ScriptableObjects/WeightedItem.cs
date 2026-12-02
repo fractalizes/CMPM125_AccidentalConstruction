@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-
+//base class; holds an item GameObject, its getter/setters, and a rarity enum reference
 public class Item
 {
     [SerializeField] protected GameObject obj;
@@ -46,6 +46,7 @@ public class Item
     }
 }
 
+//item with weighted chances
 [Serializable]
 public class WeightedItem : Item
 {
@@ -63,6 +64,7 @@ public class WeightedItem : Item
     }
 }
 
+//item, but uses the rarity system for weighting
 [Serializable]
 public class RareItem : Item
 {
@@ -80,6 +82,7 @@ public class RareItem : Item
     }
 }
 
+//item that holds disaster instances rather than gameobjects
 [Serializable]
 public class DisasterSlot : Item
 {
@@ -97,6 +100,7 @@ public class DisasterSlot : Item
     }
 }
 
+//so you can set rareitem tables in the unity editor
 [Serializable]
 public class SerializableTable
 {

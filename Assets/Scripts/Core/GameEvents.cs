@@ -7,6 +7,7 @@ public static class GameEvents
 
     //disaster event
     public static event Action<DisasterState> DisasterChosen;
+    public static event Action<string> OnMobKilled;
 
     //gamestate events
     public static event Action<bool> onRoundStart; //true if new structure, false if not
@@ -26,8 +27,9 @@ public static class GameEvents
     //structure call
     public static void RaiseStructureChosen(structurePattern structure) => StructureChosen?.Invoke(structure);
 
-    //disaster call
+    //disaster call & enemy killed call
     public static void SummonDisaster(DisasterState disaster) => DisasterChosen?.Invoke(disaster);
+    public static void KilledMob(string name) => OnMobKilled?.Invoke(name);
 
     //gamestate calls
     public static void StartRound(bool newStructure) => onRoundStart?.Invoke(newStructure); 
