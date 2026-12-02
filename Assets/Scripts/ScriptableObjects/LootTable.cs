@@ -70,7 +70,7 @@ public class LootTable : ScriptableObject
                     index++;
                 }
             }
-        }
+        } // ava: branson add some comments here to explain this code pls
         else
         {
             float total = 1.0f;
