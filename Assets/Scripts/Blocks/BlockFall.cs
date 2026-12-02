@@ -122,6 +122,7 @@ public class BlockFall : MonoBehaviour
     private void Land()
     {
         isLocked = true; // kevin code
+        if (SFXManager.Instance != null) SFXManager.Instance.PlayBlockLand();
         this.gameObject.layer = LayerMask.NameToLayer("Default");
         myCollider.excludeLayers = new LayerMask();
 
