@@ -105,6 +105,7 @@ public class BlockStats : MonoBehaviour
             landed++;
             if (validator != null && validator.IsCorrectCell(block.transform.position))
             {
+                GameEvents.CorrectBlockLanded();
                 correct++;
             }
         }

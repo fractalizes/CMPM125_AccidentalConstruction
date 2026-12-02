@@ -30,8 +30,8 @@ public class BlockTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //TODO: get trigger working
-        if(!pairedBlock && other.gameObject.GetComponent<BlockFall>() != null)
+        // TODO: get trigger working
+        if (!pairedBlock && other.gameObject.GetComponent<BlockFall>() != null)
         {
             pairedBlock = other.gameObject;
             Debug.Log("triggered!");
