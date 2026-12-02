@@ -41,6 +41,11 @@ public class FiftyChompers : EnemySpawnRoutines, DisasterState
     protected override IEnumerator ISpawnNew(string name)
     {
         yield return new WaitForSeconds(10f);
-        CreateChomper();
+        for (int i = 0; i < chompers.Length; i++)
+        {
+            if (chompers[i] == null)
+                chompers[i] = CreateChomper();
+            break;
+        }
     }
 }
