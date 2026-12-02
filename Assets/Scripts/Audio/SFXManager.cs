@@ -14,6 +14,7 @@ public class SFXManager : MonoBehaviour
     public AudioClip spawn;
     public AudioClip destroy1;
     public AudioClip destroy2;
+    public AudioClip constrain;
 
     void Awake()
     {
@@ -23,10 +24,15 @@ public class SFXManager : MonoBehaviour
             audioSource = GetComponent<AudioSource>();
         }
     }
-
+    
     public void PlaySFX(AudioClip clip)
     {
         audioSource.PlayOneShot(clip);
+    }
+
+    public void PlayConstrain()
+    {
+        PlaySFX(constrain);
     }
 
     public void PlayBlockLand() // block land. Called from BlockFall

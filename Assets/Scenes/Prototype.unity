@@ -4274,6 +4274,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 761927329437719504, guid: c61099a8644155646abc4b72556b3519, type: 3}
+      propertyPath: constrain
+      value: 
+      objectReference: {fileID: 8300000, guid: 5c9ade0b009e94f468001176b818fe06, type: 3}
     - target: {fileID: 4080411516107466245, guid: c61099a8644155646abc4b72556b3519, type: 3}
       propertyPath: m_Name
       value: SFXManager

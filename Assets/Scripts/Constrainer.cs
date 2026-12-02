@@ -61,6 +61,7 @@ public class Constrainer : MonoBehaviour
 
     IEnumerator Pull()
     {
+        SFXManager.Instance.PlayConstrain();
         while (constrainTimer < constrainCooldown)
         {
             playerRB.AddForce((transform.position - player.transform.position), ForceMode.Impulse);
