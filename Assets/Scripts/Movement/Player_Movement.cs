@@ -100,7 +100,7 @@ public class Player_Movement : MonoBehaviour
         {
             playerState = Player_States.Jumping;
             rb.constraints = RigidbodyConstraints.None;
-            rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            rb.constraints = RigidbodyConstraints.FreezeRotation;
             rb.AddForce(Vector3.up * 6f, ForceMode.Impulse);
             StartCoroutine(LockY());
         }
@@ -183,6 +183,7 @@ public class Player_Movement : MonoBehaviour
         rb.position = spawnPosition;
         player.transform.position = spawnPosition;
         rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
         xVelocity = 0f;
         zVelocity = 0f;
         playerState = Player_States.Grounded; }
@@ -229,7 +230,7 @@ public class Player_Movement : MonoBehaviour
     IEnumerator LockY()
     {
         yield return new WaitUntil(() =>playerState == Player_States.Grounded);
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezePositionY;
+        rb.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
     }
 
     private void OnCollisionEnter(Collision context)
