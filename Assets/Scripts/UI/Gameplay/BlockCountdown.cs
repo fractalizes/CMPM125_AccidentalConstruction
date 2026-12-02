@@ -14,8 +14,14 @@ public class BlockCountdown : MonoBehaviour
     [SerializeField] private Color emptyColor = Color.red;
     [SerializeField] private float endDelay = 1f;
 
+    [Header("Last Block JUICE")]
+    [SerializeField] float slowMoSpeed = 0.25f; // we slowin it downnnn https://discussions.unity.com/t/slowing-down-time/423320
+    [SerializeField] float slowMoHold = 0.5f;
+    [SerializeField] float slowMoRecover = 0.4f;
+    float defaultFixedStep;
+
     private int totalBlocks = 0;
-    private int landedBlocks = 0;
+    private int landedBlocks = 0; //bah
     private bool roundActive = false;
     private bool countdownPlayed = false;
 
@@ -23,6 +29,7 @@ public class BlockCountdown : MonoBehaviour
 
     private void Awake()
     {
+        defaultFixedStep = Time.fixedDeltaTime;  //  fixed
         GameEvents.StructureChosen += OnStructureChosen;
         GameEvents.onBlockSpawn += OnBlockLanded;
 
@@ -32,6 +39,7 @@ public class BlockCountdown : MonoBehaviour
     {
         GameEvents.StructureChosen -= OnStructureChosen;
         GameEvents.onBlockSpawn -= OnBlockLanded;
+        SetGameSpeed(1f);
     }
 
     private void OnStructureChosen(structurePattern structure)
@@ -47,6 +55,7 @@ public class BlockCountdown : MonoBehaviour
     private void OnBlockLanded(GameObject block)
     {
         // i gotta comment here - ava (will do soon 11/28)
+        //done
         if (!roundActive) return;
         if (!GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) return;
 
@@ -74,8 +83,29 @@ public class BlockCountdown : MonoBehaviour
     private IEnumerator FinishRound()
     {
         countText.text = "structure is complete FiRE";
+        yield return StartCoroutine(SlowMo());
         yield return new WaitForSeconds(endDelay);
         GameEvents.EndRound(); // whole game now know rounds ended
+    }
+        IEnumerator SlowMo() // https://discussions.unity.com/t/slowing-down-time/423320
+    {
+        SetGameSpeed(slowMoSpeed); // slow speed
+        yield return new WaitForSecondsRealtime(slowMoHold);
+        float timer = 0f;
+        while (timer < slowMoRecover)
+        {
+            timer += Time.unscaledDeltaTime;
+            float progress = timer / slowMoRecover;
+            SetGameSpeed(Mathf.Lerp(slowMoSpeed, 1f, progress));
+            yield return null; }
+
+        SetGameSpeed(1f);
+    }
+
+    void SetGameSpeed(float speed)
+    {
+        Time.timeScale = speed;
+        Time.fixedDeltaTime = defaultFixedStep * speed;
     }
 
     private void RefreshUI()
