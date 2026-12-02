@@ -1,8 +1,7 @@
-using UnityEngine;
-
 public class AchievementFactory
 {
     private AchievementSystem ParentSystem;
+
     public AchievementFactory(AchievementSystem AS)
     {
         ParentSystem = AS;
@@ -67,7 +66,7 @@ public class AchievementFactory
             if (name != buildName) continue;
             check = true;
         }
-        //stop here if no matching name
+        // stop here if no matching name
         if (!check) return;
 
         ParentSystem.AddAchievement(
