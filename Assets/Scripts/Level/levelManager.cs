@@ -40,6 +40,8 @@ public class LevelManager : MonoBehaviour
         GameStateManager.Instance.state = GameStateManager.GameState.Play;
         //Clear any existing blocks
         BlockStats.Instance.blockArray.Clear();
+        // Kevin. added play music
+        MusicManager.Instance.PlayMain();
         if (possibleStructures == null)
         {
             Debug.LogError("missing struct", this);
@@ -55,7 +57,9 @@ public class LevelManager : MonoBehaviour
         }
         Debug.Log("round started with structure " + CurrentStructure.displayName); // ava added - prints the chosen structure in the console so you can check it changes
         GameEvents.RaiseStructureChosen(CurrentStructure);
+        
     }
+
 
     public void EndRound()
     {
