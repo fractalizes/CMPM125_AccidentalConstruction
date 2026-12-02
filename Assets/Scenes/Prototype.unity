@@ -3721,8 +3721,8 @@ CanvasGroup:
   m_GameObject: {fileID: 1233781399}
   m_Enabled: 1
   m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!114 &1233781401
 MonoBehaviour:
@@ -4510,8 +4510,8 @@ CanvasGroup:
   m_GameObject: {fileID: 1553126795}
   m_Enabled: 1
   m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!1 &1605712645
 GameObject:
