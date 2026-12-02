@@ -5,8 +5,8 @@ public class LevelManager : MonoBehaviour
 {
 
     [Header("Structures")]
-    [SerializeField] private structurePattern[] possibleStructures;
-    [SerializeField] private Transform displayPoint;
+    [SerializeField] private structurePattern[] possibleStructures; // ava added 11/21 to hold all the possible structures for the round
+    [SerializeField] private Transform pointShow; // hold point where struct displayed
     public BlockSpawn blockSpawn;
     public structurePattern CurrentStructure {get; private set;}
     private GameObject currentDisplay;
@@ -22,9 +22,13 @@ public class LevelManager : MonoBehaviour
     void OnDestroy()
     {
         GameEvents.StructureChosen -= ShowStructure;
+        
         GameEvents.onRoundStart -= StartRound;
+
         GameEvents.onRoundEnd -= EndRound;
+
         GameEvents.onRoundIntermission -= RestartRound;
+        
     }
     private void Start()
     {
@@ -78,9 +82,9 @@ public class LevelManager : MonoBehaviour
         }
 
         Transform spawnParent;
-        if (displayPoint != null)
+        if (pointShow != null)
         {
-            spawnParent = displayPoint;
+            spawnParent = pointShow;
         } else {
             spawnParent = transform; }
         currentDisplay = Instantiate(structure.prefab, spawnParent.position, spawnParent.rotation, spawnParent); // this line is to spawn the prefab
