@@ -15,6 +15,7 @@ public class TimerSystem : MonoBehaviour
 
     private float timer;
     private float elapsed = 0f;
+    private bool countdownPlayed = false;
     /*
     private bool start = false;
 
