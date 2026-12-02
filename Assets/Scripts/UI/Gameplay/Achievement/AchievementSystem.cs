@@ -37,25 +37,60 @@ public class AchievementSystem : MonoBehaviour
     private void Awake()
     {
         GameEvents.onCorrectBlockLanded += FirstCorrectBlock;
+        GameEvents.OnMobKilled += FirstEnemyStomp;
+        GameEvents.onRoundEnd += PerfectScore;
+        GameEvents.onRoundEnd -= ZeroScore;
     }
 
     private void OnDestroy()
     {
         GameEvents.onCorrectBlockLanded -= FirstCorrectBlock;
+        GameEvents.OnMobKilled -= FirstEnemyStomp;
+        GameEvents.onRoundEnd -= PerfectScore;
+        GameEvents.onRoundEnd -= ZeroScore;
     }
 
     private void FirstCorrectBlock()
+        => AddAchievement(
+            title: "First Steps!",
+            description: "You landed your first correct block!"
+        );
+
+    private void FirstEnemyStomp(string _)
+        => AddAchievement(
+            title: "Goomba Stomp",
+            description: "STOMP STOMP STOMP!!"
+        );
+
+    private void PerfectScore()
+    {
+        if (blockStats.GetOverallAccuracy() != 100f) return;
+        AddAchievement(
+            title: "Perfect!",
+            description: "Sick moves you got there!"
+        );
+    }
+
+    private void ZeroScore()
+    {
+        if (blockStats.GetOverallAccuracy() != 0) return;
+        AddAchievement(
+            title: "Pure Garbage",
+            description: "Wow, that is IMPRESSIVELY bad..."
+        );
+    }
+
+    private void AddAchievement(string title, string description)
     {
         // if player already has achievement, return
         // we are not a charity! do not give duplicate achievements!
-        if (containsAchievement("First Steps!")) return;
+        if (containsAchievement(title)) return;
 
-        CreateAchievementPopup(
-            new Achievement(
-                title: "First Steps!",
-                description: "You landed your first correct block!"
-            )
+        Achievement achievement = new Achievement(
+            title: title,
+            description: description
         );
+        CreateAchievementPopup(achievement);
     }
 
     public void CreateAchievementPopup(Achievement achievement)

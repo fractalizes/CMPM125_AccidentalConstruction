@@ -313,7 +313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6124a4276acff7245bdb1b42cb5d5bcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestAchievementPopup
-  title: Foo Bar
+  title: Mitya
   description: Handing in paperwork this late is practically the same as handing
     it in tomorrow. So, tomorrow it is! Good night!
 --- !u!1 &496838149
@@ -1124,6 +1124,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementSystem
   achievementPrefab: {fileID: 1819536062}
   canvasTransform: {fileID: 1447831198}
+  blockStats: {fileID: 0}
+  validator: {fileID: 0}
 --- !u!1 &1819536060
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,8 @@ using System;
 
 public class AchievementPopup : MonoBehaviour
 {
+    [Header("WARNING: Do not tamper with references unless you know")]
+    [Header("EXACTLY what you are doing!! Thank you! -Ian :]")]
     [Header("[== REFERENCES ==]")]
     [SerializeField] private CanvasGroup popupGroup;
     [SerializeField] private CanvasGroup frameGroup;

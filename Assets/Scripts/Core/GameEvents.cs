@@ -31,7 +31,7 @@ public static class GameEvents
     public static event Action<int> onIncorrectScore;
     public static event Action<float> onAccuracyScore;
 
-    // achievements
+    // achievement specific
     public static event Action onCorrectBlockLanded;
 
     // =============================================================================================== //
@@ -63,6 +63,6 @@ public static class GameEvents
     public static void IncorrectScore(int score) => onIncorrectScore?.Invoke(score);
     public static void PlayerScore(float score) => onAccuracyScore?.Invoke(score);
 
-    // achievements
+    // achievement specific
     public static void CorrectBlockLanded() => onCorrectBlockLanded?.Invoke();
 }
