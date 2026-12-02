@@ -1,91 +1,182 @@
 ﻿// BlockFall.cs
-// Kevin
-using UnityEngine;
+// Kevin 11/24
 
+
+// tetris rewrite ava 11/30, 12/1 ->drops 1 grid at a time, follows player, F drops it fast like in tetris
+using UnityEngine;
+using UnityEngine.InputSystem;
 public class BlockFall : MonoBehaviour
 {
     //public BlockStats blockStats;
-    public float fallSpeed = 3f;
+    public float fallhowFast = 3f;
     private bool isLocked = false;
-    private LayerMask ignoreLayers;
-    private LayerMask landOnLayers;
+    //private LayerMask ignoreLayers;
+    //private LayerMask landOnLayers;
     [SerializeField] private ParticleSystem blockPlacedParticles;
+    private float stepTimer = 0f;
+    private float fastDropMultiplier = 5f;
+    private LayerMask solidLayers;
+    private BoxCollider myCollider;
+    private Collider playerCollider;
+    private bool ghostingPlayer = false;
+    private static readonly Vector3 halfBox = new Vector3(0.45f, 0.45f, 0.45f);
+   /* void Awake()
+    {
+        GameEvents.onRoundEnd += delunused;
+    } */
+      void Awake()
+    {
+        GameEvents.onRoundEnd += delunused;
+        myCollider = GetComponent<BoxCollider>();
+        solidLayers = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player", "Falling", "Enemy"); //squiggly line means not applying to these specific layers in unity https://discussions.unity.com/t/how-can-i-have-a-raycast-ignore-a-layer-completely/116196
 
-    void Awake()
+        if (MovementManager.Instance.player != null) {
+            playerCollider = MovementManager.Instance.player.GetComponent<Collider>();
+        } }
+     public bool IsFalling
     {
-        GameEvents.onRoundEnd += CleanUnfallen;
+        get {return !isLocked && gameObject.activeInHierarchy;}
     }
-
-    private void OnDestroy()
-    {
-        GameEvents.onRoundEnd -= CleanUnfallen;
-    }
-    void Start()
-    {
-        ignoreLayers = LayerMask.GetMask(new string[]{ "Falling","Player" });
-        landOnLayers = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
+      private void OnDestroy()
+  {
+        GameEvents.onRoundEnd -= delunused;
     }
 
     void Update()
     {
-        if (isLocked) return;
-
-        this.gameObject.layer = LayerMask.NameToLayer("Falling"); //11/24 needs to refresh when resummoned from itempool
-        GetComponent<BoxCollider>().excludeLayers = ignoreLayers;
-        float step = fallSpeed * Time.deltaTime;
-        // Detect floor or other blocks below while ignoring adjacent side blocks
-        // Credit: AI helped
-        if (Physics.BoxCast
-            (transform.position,
-            new Vector3(0.45f, 0.45f, 0.45f),
-            Vector3.down,
-            out RaycastHit hit,
-            Quaternion.identity,
-            step + 0.05f,
-            landOnLayers,
-            QueryTriggerInteraction.Ignore))//)) //ava added last two lines here to fix  bug
+        if (isLocked) // landed, make solid after player leaves it
         {
-            //ignore player
-            if ((ignoreLayers & (1 << hit.collider.gameObject.layer)) != 0) return; // Branson: layermask help https://discussions.unity.com/t/checking-if-a-layer-is-in-a-layer-mask/860331/3
-            float snapY = hit.point.y + 0.5f;
-            transform.position = new Vector3(
-                transform.position.x,
-                snapY,
-                transform.position.z
-            );
-            isLocked = true;
-            this.gameObject.layer = LayerMask.NameToLayer("Default");
-            GetComponent<BoxCollider>().excludeLayers = new LayerMask(); //can now be touched by player
-            //Debug.Log("Updating stats");
-            if(GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject); //BlockStats.Instance.UpdateExisting(1); replaced 11/23; using events to update instead = Branson
-            /*
-             * if placement == correctSpot
-             *  then blockStats.UpdateCorrect(1)
-             * else
-             *  then blockStats.UpdateWrong(1)
-            */
-            //Instantiate(blockPlacedParticles,transform.position,Quaternion.identity); //11/19 trying to add particle effects for when the blocks land
+            UpdateGhosting();
             return;
-
-
-
         }
-        transform.Translate(Vector3.down * step, Space.World); // Fall
+
+        if (!GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) return; //when to freeze
+
+
+        TrackPlyer();
+
+     /*   if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+        {
+            HardDrop();
+            return;
+        }*/ 
+        //i wanna make it soft drop
+
+        stepTimer += Time.deltaTime;
+                float currentSpeed = fallhowFast;
+        if (Keyboard.current != null && Keyboard.current.fKey.isPressed)
+        { // ADDED
+            currentSpeed = fallhowFast * fastDropMultiplier;
+        } 
+        float timestep = 1f / currentSpeed; //less time bw steps
+        if (stepTimer >= timestep)
+        {
+            stepTimer = 0f;
+            underWalk();
+        }
     }
 
+    private void TrackPlyer()
+    {
+        if (MovementManager.Instance.player == null) return;
+
+        Vector3 playerPos = MovementManager.Instance.player.transform.position;
+        Vector3 target = new Vector3(Mathf.RoundToInt(playerPos.x), transform.position.y, Mathf.RoundToInt(playerPos.z));
+
+        if (target == transform.position) return;
+        if (isdaGridFree(target))
+        {
+            transform.position = target; }
+    }
+
+    private void underWalk()
+    {
+        Vector3 below = transform.position + Vector3.down; // belpw
+        if (isdaGridFree(below))
+        {
+            transform.position = below;
+        }
+        else {
+            Land(); }
+    }
+
+  /*  private void HardDrop()
+    {
+        for (int i = 0; i < 100; i++) // ava: dont want this to loop forever
+        {
+            Vector3 below = transform.position + Vector3.down;
+            if (!isdaGridFree(below)) {
+                break;
+                } // ava: if the cell below is NOT free, break out of the loop
+            transform.position = below;
+        }
+        Land();
+    } */
+
+    private bool isdaGridFree(Vector3 cellCenter)
+    {
+        bool takenBB = Physics.CheckBox(cellCenter, halfBox, Quaternion.identity, solidLayers, QueryTriggerInteraction.Ignore);
+        return !takenBB;
+    }
+
+    private void Land()
+    {
+        isLocked = true; // kevin code
+        this.gameObject.layer = LayerMask.NameToLayer("Default");
+        myCollider.excludeLayers = new LayerMask();
+
+        if (insidePlayer())
+        {
+            Physics.IgnoreCollision(myCollider, playerCollider, true);
+            ghostingPlayer = true;
+        }
+
+        // elijah: swap to the SOLID material here (and to see-through in Unlock below)
+        // Instantiate(blockPlacedParticles, transform.position, Quaternion.identity);
+
+        if (GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) GameEvents.BlockSpawned(this.gameObject);
+    }
+//once player leaves block make it solid fr
+    private void UpdateGhosting()
+    {
+        if (ghostingPlayer && !insidePlayer())
+        {
+            Physics.IgnoreCollision(myCollider, playerCollider, false);
+            ghostingPlayer = false;
+ }
+    }
+
+    private bool insidePlayer()
+    {
+        if (playerCollider == null) return false;
+        Bounds blockBox = myCollider.bounds;
+        blockBox.Expand(-0.1f);
+        return blockBox.Intersects(playerCollider.bounds); //boxes overlap? -> group collab to figur eout to add this
+    }
+
+    // pool, reset to falling
     public void Unlock()
     {
-        isLocked = false;
+        isLocked = false; //kevin
+        stepTimer = 0f;
+        this.gameObject.layer = LayerMask.NameToLayer("Falling");
+        myCollider.excludeLayers = LayerMask.GetMask("Falling", "Player"); 
+        if (ghostingPlayer)
+        {
+            Physics.IgnoreCollision(myCollider, playerCollider, false);
+            ghostingPlayer = false;
+        }
+        // elijah: swap to the SEE-THROUGH material here
     }
 
-    public bool CanDestroy() 
-    { 
+    public bool CanDestroy() //kevin
+    {
         return isLocked;
     }
 
-    private void CleanUnfallen()
+    private void delunused() //kevin
     {
-        if(!isLocked)
-            GameEvents.BlockSpawned(this.gameObject); //adds it to array to be cleaned later
+        if (!isLocked)
+            GameEvents.BlockSpawned(this.gameObject); // this is making sure block was desotryed
     }
 }
