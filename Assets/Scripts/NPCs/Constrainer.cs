@@ -86,6 +86,7 @@ public class Constrainer : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             Instantiate(eatParticles, transform.position, Quaternion.identity);
+            GameEvents.KilledMob(gameObject.name);
             Destroy(gameObject);
         }
     }

@@ -48,7 +48,7 @@ public class DisasterManager : MonoBehaviour
         disasterTable.AddDisaster(new Chompers(), Item.Rarity.Common);
         disasterTable.AddDisaster(new ConstrainerDisaster(), Item.Rarity.Common);
         disasterTable.AddDisaster(new ChomperAndConstrainer(), Item.Rarity.Uncommon);
-        disasterTable.AddDisaster(new FiftyChompers(), Item.Rarity.Legendary);
+        disasterTable.AddDisaster(new FiftyChompers(), Item.Rarity.Rare);
     }
 
     private void SetupDisaster(bool newDisaster)

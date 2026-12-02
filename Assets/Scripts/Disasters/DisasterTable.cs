@@ -5,8 +5,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "DisasterTable", menuName = "Scriptable Objects/DisasterTable")]
 public class DisasterTable : ScriptableObject
 {
+    //holds each rarity tier
     private List<DisasterSlot>[] disasterTable = new List<DisasterSlot>[5];
     private Item reference = new Item();
+    //attempt to let each rarity be serializable in editor, though didn't work out
     [SerializeField] private List<DisasterSlot> common;
     [SerializeField] private List<DisasterSlot> uncommon;
     [SerializeField] private List<DisasterSlot> rare;
@@ -15,6 +17,7 @@ public class DisasterTable : ScriptableObject
 
     void OnEnable()
     {
+        //initialize disasterTable
         disasterTable[0] = common;
         disasterTable[1] = uncommon;
         disasterTable[2] = rare;
@@ -28,6 +31,7 @@ public class DisasterTable : ScriptableObject
         EditorApplication.playModeStateChanged -= ResetTable;
     }
 
+    //chooses  disaster from the table using rarity weights; disasters of same rarity have equal chance amongst each other
     public DisasterState newDisaster()
     {
         DisasterState disasterEvent = null;
@@ -80,6 +84,7 @@ public class DisasterTable : ScriptableObject
         _ => 0.0f
     };
 
+    //allow to add disaster via code
     public void AddDisaster(DisasterState state, Item.Rarity rarity)
     {
         switch(rarity) {
