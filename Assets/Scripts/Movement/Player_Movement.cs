@@ -199,6 +199,7 @@ public class Player_Movement : MonoBehaviour
 // https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/spherecast
 // found out about this from google ai overview through questions about how to make the player not just fall when center goes over
 // can be taxxing on cpu...... but only fix i found for now
+// ik tyler said not to use unless we must but i think we must.....
 
     private void CheckForGround()
     {
