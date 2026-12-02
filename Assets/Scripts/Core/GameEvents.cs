@@ -31,9 +31,6 @@ public static class GameEvents
     public static event Action<int> onIncorrectScore;
     public static event Action<float> onAccuracyScore;
 
-    // achievement specific
-    public static event Action onCorrectBlockLanded;
-
     // =============================================================================================== //
     // =====                                                                                     ===== //
     // =====                                                                                     ===== //
@@ -56,13 +53,10 @@ public static class GameEvents
 
     // itempooling
     public static void BlockSpawned(GameObject obj) => onBlockSpawn?.Invoke(obj);
-    public static void BlockDepawned(GameObject obj) => onBlockDespawn?.Invoke(obj);
+    public static void BlockDespawned(GameObject obj) => onBlockDespawn?.Invoke(obj);
 
     // scoring
     public static void CorrectScore(int score) => onCorrectScore?.Invoke(score);
     public static void IncorrectScore(int score) => onIncorrectScore?.Invoke(score);
     public static void PlayerScore(float score) => onAccuracyScore?.Invoke(score);
-
-    // achievement specific
-    public static void CorrectBlockLanded() => onCorrectBlockLanded?.Invoke();
 }
