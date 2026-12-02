@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Linq;
-using UnityEditor;
+//using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -31,7 +31,7 @@ public class FiftyChompers : EnemySpawnRoutines, DisasterState
     private GameObject CreateChomper()
     {
         GameObject chomper;
-        chomper = PrefabUtility.InstantiatePrefab(DisasterManager.Instance.disasterMobs[0]) as GameObject;
+        chomper = Object.Instantiate(DisasterManager.Instance.disasterMobs[0]);
         chomper.transform.position = new Vector3(-10.2f, 0.5f, -10.6f);
         chomper.name = "Chomper";
 
@@ -44,8 +44,11 @@ public class FiftyChompers : EnemySpawnRoutines, DisasterState
         for (int i = 0; i < chompers.Length; i++)
         {
             if (chompers[i] == null)
+            {
                 chompers[i] = CreateChomper();
-            break;
+            
+                break;
+            }
         }
     }
 }

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "DisasterTable", menuName = "Scriptable Objects/DisasterTable")]
@@ -23,12 +25,16 @@ public class DisasterTable : ScriptableObject
         disasterTable[2] = rare;
         disasterTable[3] = epic;
         disasterTable[4] = legendary;
-        EditorApplication.playModeStateChanged += ResetTable;
+        #if UNITY_EDITOR
+                EditorApplication.playModeStateChanged += ResetTable;
+        #endif
     }
 
     void OnDisable()
     {
-        EditorApplication.playModeStateChanged -= ResetTable;
+    #if UNITY_EDITOR
+            EditorApplication.playModeStateChanged -= ResetTable;
+    #endif
     }
 
     //chooses  disaster from the table using rarity weights; disasters of same rarity have equal chance amongst each other
@@ -97,6 +103,7 @@ public class DisasterTable : ScriptableObject
     }
 
     //solution found to reset scriptableobject https://stackoverflow.com/questions/75511979/return-a-scriptableobjects-original-value-after-quit-playmode-in-unity
+    #if UNITY_EDITOR
     private void ResetTable(PlayModeStateChange state)
     {
         if (state == PlayModeStateChange.ExitingPlayMode)
@@ -105,4 +112,5 @@ public class DisasterTable : ScriptableObject
                 list.Clear();
         }
     }
+    #endif 
 }
