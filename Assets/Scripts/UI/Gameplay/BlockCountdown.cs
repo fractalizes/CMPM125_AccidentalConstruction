@@ -17,6 +17,7 @@ public class BlockCountdown : MonoBehaviour
     private int totalBlocks = 0;
     private int landedBlocks = 0;
     private bool roundActive = false;
+    private bool countdownPlayed = false;
 
 
 
@@ -39,6 +40,7 @@ public class BlockCountdown : MonoBehaviour
         totalBlocks = structure.BlockCount; // same numner BlockSpawn uses so the two always agree
         landedBlocks = 0;
         roundActive = true;
+        countdownPlayed = false;
         RefreshUI();
     }
 
@@ -50,6 +52,15 @@ public class BlockCountdown : MonoBehaviour
 
 
         landedBlocks = landedBlocks + 1;
+
+        // Kevin. for music countdown
+        int blocksLeft = totalBlocks - landedBlocks;
+        if (blocksLeft <= 1 && !countdownPlayed && roundActive)
+        {
+            MusicManager.Instance.PlayCountdown();
+            countdownPlayed = true;
+        }
+
         RefreshUI();
 
         if (landedBlocks >= totalBlocks)
