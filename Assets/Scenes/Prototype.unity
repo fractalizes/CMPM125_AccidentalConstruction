@@ -3627,7 +3627,7 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1892248633}
+      - m_Target: {fileID: 1498081410}
         m_TargetAssemblyTypeName: Player_Movement, Assembly-CSharp
         m_MethodName: Move
         m_Mode: 0
@@ -3659,7 +3659,7 @@ MonoBehaviour:
     m_ActionName: 'Player/Crouch[/Keyboard/c]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1892248633}
+      - m_Target: {fileID: 1498081410}
         m_TargetAssemblyTypeName: Player_Movement, Assembly-CSharp
         m_MethodName: Jump
         m_Mode: 0
@@ -3896,6 +3896,28 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1498081415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498081404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6777a1b27d9e3f240a93b320a7a7eda0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  animator: {fileID: 1498081414}
+  playerBody: {fileID: 1498081411}
+  parameterName: AnimationPar
+  parameterIsInt: 1
+  turnSpeed: 12
+--- !u!4 &1498081416 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5593195909017195379, guid: 4be7a99d429a19840a38df28f88a8680, type: 3}
+  m_PrefabInstance: {fileID: 2134241050}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1605712645
 GameObject:
   m_ObjectHideFlags: 0
@@ -4197,7 +4219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3389ccfdb3736c14682bf0b436717a69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallSpot
-  playerTransform: {fileID: 1877911680}
+  playerTransform: {fileID: 1498081416}
   belowPlayerY: 0.49
   squareSpot: {x: 0, y: 0, z: 0}
 --- !u!4 &1844418552 stripped
@@ -4280,27 +4302,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1858481765}
   m_CullTransparentMesh: 1
---- !u!4 &1877911680 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1651243212028898475, guid: 6d637364f74cf664dbc42dd0c1ec400e, type: 3}
-  m_PrefabInstance: {fileID: 4510385232686728512}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1882271745 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5593195909017195359, guid: 4be7a99d429a19840a38df28f88a8680, type: 3}
   m_PrefabInstance: {fileID: 2134241050}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1892248633 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6623630883311627490, guid: 6d637364f74cf664dbc42dd0c1ec400e, type: 3}
-  m_PrefabInstance: {fileID: 4510385232686728512}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 777cafb774cca204e924ba3146a7d2ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!4 &1911679287 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5593195909017195347, guid: 4be7a99d429a19840a38df28f88a8680, type: 3}
@@ -4888,6 +4894,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5593195909017292627, guid: 4be7a99d429a19840a38df28f88a8680, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1498081414}
+    - targetCorrespondingSourceObject: {fileID: 5593195909017292627, guid: 4be7a99d429a19840a38df28f88a8680, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1498081415}
   m_SourcePrefab: {fileID: 100100000, guid: 4be7a99d429a19840a38df28f88a8680, type: 3}
 --- !u!1001 &774423179069612620
 PrefabInstance:
