@@ -1,6 +1,7 @@
-﻿using UnityEngine;
-//using static UnityEditor.Experimental.GraphView.GraphView; ava removed
-// using static UnityEngine.GraphicsBuffer; ava removed
+﻿//kevin file
+using UnityEngine;
+//using static UnityEditor.Experimental.GraphView.GraphView; ava removed cuz it was breaking stuff
+// using static UnityEngine.GraphicsBuffer; ava removed cuz breaking stuff
 
 public class FallSpot : MonoBehaviour 
 {
@@ -10,12 +11,17 @@ public class FallSpot : MonoBehaviour
 
     void Update()
     {
-        if (playerTransform != null)
+        if (playerTransform == null) return; //mad eby kevin, edit by ava 12/1
+
+        int x = Mathf.RoundToInt(playerTransform.position.x);
+        int z = Mathf.RoundToInt(playerTransform.position.z);
+        Vector3 rayStart = new Vector3(x, playerTransform.position.y + 30f, z);
+        LayerMask solid = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player", "Falling", "Enemy"); //see blockfall for why i did this - ava
+
+        if (Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit, 100f, solid, QueryTriggerInteraction.Ignore)) // y\raycast down ignore 
         {
-            Vector3 playerPos = playerTransform.position;
-            squareSpot = CalculateFloorSpot(playerPos.x, playerPos.y, playerPos.z);
-            transform.position = squareSpot;
-        }
+            transform.position = new Vector3(x, hit.point.y + 0.01f, z);
+        } //i could shoot laser down
     }
 
     public Vector3 CalculateFloorSpot(float playerX, float playerY, float playerZ)

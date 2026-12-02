@@ -1,4 +1,5 @@
-﻿using System;
+﻿//kevin file
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class CameraController : MonoBehaviour
@@ -18,16 +19,30 @@ public class CameraController : MonoBehaviour
     private float yaw = 0f;
     private float zoom = 1f;
     private bool isLocked = false;
+// ava adding next few lines for juice shake 12/1
+    [Header("juice shake")]
+    public float shakeStrength = 0.18f; // how far the camera moves (world units)
+    public float shakeDuration = 0.16f; // how long the shake lasts
+    private float shakeTimeLeft = 0f;
+    private Vector3 smoothPosition; // https://www.youtube.com/watch?v=9A9yj8KnM8c
 
     private void Awake()
     {
         MovementManager.Instance.CameraController = this;
+        GameEvents.onBlockSpawn += OnBlockLanded;
+
     }
 
     private void Start()
     {
         player = MovementManager.Instance.player.transform;
         changeCamState();
+        smoothPosition = transform.position;
+    }
+
+        private void OnDestroy()
+    {
+        GameEvents.onBlockSpawn -= OnBlockLanded;
     }
     private void LateUpdate()
     {
@@ -37,39 +52,52 @@ public class CameraController : MonoBehaviour
         offset = offset * zoom;
         offset = Quaternion.Euler(0f, yaw, 0f) * offset;
         Vector3 cameraPosition = player.position + offset;
-        transform.position = Vector3.Lerp(
-            transform.position,
-            cameraPosition,
-            smoothSpeed * Time.deltaTime
-        );
+        smoothPosition = Vector3.Lerp(smoothPosition, cameraPosition, smoothSpeed * Time.deltaTime);
+        // shake doesnt mess it up
+
+        Vector3 shakeOffset = Vector3.zero; //no shake by default
+        if (shakeTimeLeft > 0f)
+        {
+            shakeTimeLeft -= Time.deltaTime; // count down
+            float fade = shakeTimeLeft / shakeDuration; // landed to done
+            shakeOffset = UnityEngine.Random.insideUnitSphere * shakeStrength * fade; // up to 1
+        }
+
+        transform.position = smoothPosition + shakeOffset; // smooth pos
         transform.LookAt(player);
     }
 
-    //added 11/19 to make movement relative to camera direction
+    // Ava added lines 50 - 72 - 11/19 to make movement relative to camera direction :D
     private void ReadCameraInput()
     {
         if (Mouse.current == null) return;
          //right mouse click to orbit
         if (Mouse.current.rightButton.isPressed)
         {
-            float mouseSideways = Mouse.current.delta.ReadValue().x;
-            yaw = yaw + mouseSideways * mouseRotateSpeed;
+            float mouseSideways = Mouse.current.delta.ReadValue().x; // camera rotation based on mouse movement
+            yaw = yaw + mouseSideways * mouseRotateSpeed; // yaw is y axis rotation
         } 
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.qKey.isPressed) yaw = yaw - keyRotateSpeed * Time.deltaTime;
-            if (Keyboard.current.eKey.isPressed) yaw = yaw + keyRotateSpeed * Time.deltaTime;
+            if (Keyboard.current.qKey.isPressed) yaw = yaw - keyRotateSpeed * Time.deltaTime; // when q is pressed we rotate left
+            if (Keyboard.current.eKey.isPressed) yaw = yaw + keyRotateSpeed * Time.deltaTime; // when e is pressed we rotate right
             
         }
 
-        // a - scroll wheel zooms
-        float scroll = Mouse.current.scroll.ReadValue().y;
-        if (scroll > 0f) zoom = zoom - zoomStep;
+        // ava - scroll wheel zooms
+        float scroll = Mouse.current.scroll.ReadValue().y; // scroll wheel
+        if (scroll > 0f) zoom = zoom - zoomStep; // if scroll up zomm in and down is up
         if (scroll < 0f) zoom = zoom + zoomStep;
-        zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+        zoom = Mathf.Clamp(zoom, minZoom, maxZoom); //clamp is to not go too far in or too far out
  }
+    private void OnBlockLanded(GameObject block)
+    {
+        BlockFall fall = block.GetComponent<BlockFall>();
+        if (fall == null || !fall.CanDestroy()) return;//shake for landed blocks checker
 
+        shakeTimeLeft = shakeDuration;
+    }
     public void changeCamState()
     {
         if (!isLocked)

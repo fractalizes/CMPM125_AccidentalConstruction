@@ -831,7 +831,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockSpawn
   blockPrefab: {fileID: 8565723662991336138, guid: a1d4a0199fc91504e91e59fc554cd928, type: 3}
   spawnInterval: 2
-  fallSpeed: 5
+  fallhowFast: 5
   blockPoolCount: 50
 --- !u!1 &301072718
 GameObject:
@@ -1061,6 +1061,8 @@ MonoBehaviour:
   zoomStep: 0.1
   minZoom: 0.5
   maxZoom: 1.5
+  shakeStrength: 0.3
+  shakeDuration: 0.25
 --- !u!1 &360574520
 GameObject:
   m_ObjectHideFlags: 0
@@ -1391,7 +1393,7 @@ MonoBehaviour:
   possibleStructures:
   - {fileID: 11400000, guid: b3ba7a274ec68d649a6b79f5ee0c87cd, type: 2}
   - {fileID: 11400000, guid: 7f591e7276a080b4186dea188ec39426, type: 2}
-  displayPoint: {fileID: 301072719}
+  pointShow: {fileID: 0}
   blockSpawn: {fileID: 0}
 --- !u!1 &398131077
 GameObject:

@@ -25,7 +25,7 @@ public class BlockSpawn : MonoBehaviour
 
     [Header("[== SPAWN SETTINGS ==]")]
     [SerializeField] private float spawnInterval = 2f;
-    [SerializeField] private float fallSpeed = 5f;
+    [SerializeField] private float fallhowFast = 5f;
     [SerializeField] private int blockPoolCount = 50; 
 
     [Header("[== DEBUG SETTINGS ==]")]
@@ -34,6 +34,7 @@ public class BlockSpawn : MonoBehaviour
     private GameObject player;
     private float spawnTimer = 0f;
     private int blocksLeftToDrop = 0;
+    private BlockFall currentBlock; // ava added
 
     private void Awake()
     {
@@ -80,7 +81,7 @@ public class BlockSpawn : MonoBehaviour
         }
         */
         if (GameStateManager.Instance.state != GameStateManager.GameState.Play) return;
-
+        if (currentBlock != null && currentBlock.IsFalling) return; //ava added to prevent spawning a new block if the current one is still falling
         spawnTimer += Time.deltaTime;
         if (spawnTimer >= spawnInterval)
         {
@@ -97,6 +98,7 @@ public class BlockSpawn : MonoBehaviour
             Transform playerPos = player.GetComponent<Transform>();
             Vector3 spawnCoords = CalculateCoordinate(playerPos.position.x, playerPos.position.y, playerPos.position.z);
             GameObject block = blockPool.Get();
+            currentBlock = block.GetComponent<BlockFall>(); // ava added to remember which block falling
             block.transform.position = spawnCoords;
             blockPoolCount--;
             blocksLeftToDrop--;
@@ -105,7 +107,7 @@ public class BlockSpawn : MonoBehaviour
         //{
         //    isSpawning = false;
         //}
-    }
+    }  
 
     private void SetBlocksForRound(structurePattern structure)
     {
@@ -115,7 +117,8 @@ public class BlockSpawn : MonoBehaviour
 
     public Vector3 CalculateCoordinate(float playerX, float playerY, float playerZ)
     {
-        float targetY = playerY + 10.0f;
+        //float targetY = playerY + 10.0f;
+        float targetY = Mathf.Round(playerY) + 10.0f; //ava added so the block line up w/ grid
 
         // Take player's X and Z, round them to nearest int
         int roundedX = Mathf.RoundToInt(playerX);
@@ -130,8 +133,8 @@ public class BlockSpawn : MonoBehaviour
         // Clone prefab at spawn corods (Used Google AI to debug here)
         GameObject newBlock = Instantiate(blockPrefab);
         newBlock.name = "block";
-        BlockFall blockFallSpeed = newBlock.AddComponent<BlockFall>();
-        blockFallSpeed.fallSpeed = fallSpeed;
+        BlockFall blockfallhowFast = newBlock.AddComponent<BlockFall>();
+        blockfallhowFast.fallhowFast = fallhowFast;
         newBlock.SetActive(false);
 
         return newBlock;

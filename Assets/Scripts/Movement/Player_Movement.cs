@@ -14,7 +14,7 @@ public class Player_Movement : MonoBehaviour
     private float zVelocity;
     private Vector2 playerInput;
 
-    private Vector2 rawInput; //AVA ADDED 11/19
+    private Vector2 rawInput; //AVA ADDED 11/19 for camera-relative movement
     private float jumpInput; //Branson added 11/24
     private Vector3 spawnPosition;
     [SerializeField] private float fallLimitY = -10f;
@@ -56,7 +56,7 @@ public class Player_Movement : MonoBehaviour
     private void FixedUpdate()
     {
         if (player.transform.position.y < fallLimitY) ResetPlayer(false);
-        MatchInputToCamera(); // AVA ADDED 11/19
+        MatchInputToCamera(); // AVA ADDED 11/19 for camera updated, i was working on the camera orbiting and stuff which is also in my lines from CameraFollow.cs
         if (GameStateManager.Instance.IsState(GameStateManager.GameState.Play)) //Branson added 11/21
         {
             if (!isSlipping)
@@ -66,7 +66,7 @@ public class Player_Movement : MonoBehaviour
 
             Hop();
         }
-        else //ava added
+        else //ava added if not in play state reset velocity to 0 so no more sliding 
         {
             xVelocity = 0f; // ava added stops sideawy
             zVelocity = 0f;
@@ -83,7 +83,7 @@ public class Player_Movement : MonoBehaviour
     {
         horizontalInput = context.ReadValue<Vector2>().x;
         verticalInput = context.ReadValue<Vector2>().y;
-        rawInput = context.ReadValue<Vector2>(); // AVA ADDED 11/19 
+        rawInput = context.ReadValue<Vector2>(); // AVA ADDED 11/19  - i added this for camera stuff
         //print("horizontalInput: " + horizontalInput + "          vertial Input: " + verticalInput);
         OnMove?.Invoke();
     }
@@ -174,7 +174,7 @@ public class Player_Movement : MonoBehaviour
         verticalInput = turnedDirection.z;
     }
 
-    private void ResetPlayer(bool discardedBool) //ava added 11/23
+    private void ResetPlayer(bool discardedBool) //ava added 11/23 fixing bug falling off map and stuck and it was a mess
     {
         if (rb == null) rb = player.GetComponent<Rigidbody>();
         rb.position = spawnPosition;
@@ -200,7 +200,7 @@ public class Player_Movement : MonoBehaviour
 
     private void OnCollisionEnter(Collision context)
     {
-        if (context.gameObject.tag == "Floor" || context.gameObject.tag == "Block") // ava added so you can still jump after hopping on a block
+        if (context.gameObject.tag == "Floor" || context.gameObject.tag == "Block") // ava added so you can still jump after hopping on a block :p
         {
             playerState = Player_States.Grounded;
         }

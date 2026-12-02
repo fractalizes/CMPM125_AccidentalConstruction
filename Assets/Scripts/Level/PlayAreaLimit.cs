@@ -31,14 +31,14 @@ public class PlayAreaLimit : MonoBehaviour
         Vector3 position = playerBody.position;
         Vector3 velocity = playerBody.linearVelocity;
         //
-        bool hitEdge = false; 
+        bool eoPA = false; 
 
-        if (position.x < minX) { position.x = minX; if (velocity.x < 0f) velocity.x = 0f; hitEdge = true; }
-        if (position.x > maxX) { position.x = maxX; if (velocity.x > 0f) velocity.x = 0f; hitEdge = true; } //co pilot auto completed these remaining 3 lines for me
-        if (position.z < minZ) { position.z = minZ; if (velocity.z < 0f) velocity.z = 0f; hitEdge = true; }
-        if (position.z > maxZ) { position.z = maxZ; if (velocity.z > 0f) velocity.z = 0f; hitEdge = true; }
+        if (position.x < minX) { position.x = minX; if (velocity.x < 0f) velocity.x = 0f; eoPA = true; }
+        if (position.x > maxX) { position.x = maxX; if (velocity.x > 0f) velocity.x = 0f; eoPA = true; } //co pilot auto completed these remaining 3 lines for me
+        if (position.z < minZ) { position.z = minZ; if (velocity.z < 0f) velocity.z = 0f; eoPA = true; }
+        if (position.z > maxZ) { position.z = maxZ; if (velocity.z > 0f) velocity.z = 0f; eoPA = true; }
 
-        if (hitEdge)
+        if (eoPA)
         {
             playerBody.position = position;
             playerBody.linearVelocity = velocity;
